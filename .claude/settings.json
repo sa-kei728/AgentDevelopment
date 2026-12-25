@@ -1,12 +1,14 @@
 {
-  "enabledPlugins": {},
   "extraKnownMarketplaces": {
-    "cursor-plugins": {
+    "pstack-jp": {
       "source": {
         "source": "github",
-        "repo": "cursor/plugins",
-        "ref": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1"
+        "repo": "sa-kei728/pstack-jp",
+        "ref": "749a6f2844726431f293a8abccbc5d7fb69c29c5"
       }
     }
+  },
+  "enabledPlugins": {
+    "pstack@pstack-jp": true
   }
 }
