@@ -1,4 +1,9 @@
 {
+  "permissions": {
+    "allow": [
+      "Read(~/.claude/plugins/marketplaces/pstack-jp/**)"
+    ]
+  },
   "extraKnownMarketplaces": {
     "pstack-jp": {
       "source": {

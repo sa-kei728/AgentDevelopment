@@ -11,7 +11,8 @@ This template provides a starting point for agent-driven development in any lang
 | `README.md`, `README.ja.md` | README skeleton for your project |
 | `AGENTS.md` | Instructions shared by all coding agents |
 | `CLAUDE.md` | Makes Claude Code load `AGENTS.md` |
-| `.claude/settings.json` | Declares the [pstack plugin](harness.md) |
+| `.claude/settings.json` | Declares the [pstack plugin](harness.md) and lets Claude Code read its files |
+| `.claude/skills/pstack-auto/` | Lets Claude Code [pick a pstack skill](harness.md#use) for you |
 | `docs/` | Documents in English |
 | `docs/ja/` | Japanese translations, with the same file names |
 | `scripts/` | Installers for the [development tools](tools.md) |

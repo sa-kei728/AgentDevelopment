@@ -11,7 +11,8 @@
 | `README.md`、`README.ja.md` | プロジェクト用 README のひな形 |
 | `AGENTS.md` | すべてのコーディングエージェントに共通の指示 |
 | `CLAUDE.md` | Claude Code に `AGENTS.md` を読み込ませる |
-| `.claude/settings.json` | [pstack プラグイン](harness.md)の宣言 |
+| `.claude/settings.json` | [pstack プラグイン](harness.md)の宣言と、そのファイルの読み取り許可 |
+| `.claude/skills/pstack-auto/` | Claude Code が [pstack のスキルを選ぶ](harness.md#使い方)ための指示 |
 | `docs/` | 英語の文書 |
 | `docs/ja/` | 日本語訳(英語版と同じファイル名) |
 | `scripts/` | [開発ツール](tools.md)の導入スクリプト |

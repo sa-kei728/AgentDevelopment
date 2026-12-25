@@ -4,7 +4,7 @@
 
 This template declares [pstack-jp](https://github.com/sa-kei728/pstack-jp), the Japanese edition of pstack, as a Claude Code plugin. pstack is a set of 60 skills and 2 subagents for AI-assisted engineering. The skill names and commands are in English, and the instructions are in Japanese. No pstack files are copied into the repository.
 
-Use the plain agent by default. Turn to pstack when a task needs a more rigorous workflow.
+You do not have to remember or type pstack commands. Ask for what you want in plain words, and Claude Code picks a skill when one fits. See [Use](#use).
 
 ## Install
 
@@ -23,9 +23,41 @@ If you already added `pstack-jp` to your user settings without a pin, the first 
 
 ## Use
 
+Describe the task as usual, in any language. The project skill [`pstack-auto`](../.claude/skills/pstack-auto/SKILL.md) tells Claude Code which pstack skill fits and whether to ask you first.
+
+**Used without asking.** Claude says in one line which skill it is using.
+
+| When you ask, for example | Skill |
+|---|---|
+| "How does login work?", "Where should this code go?" | `how` |
+| "Why is it written this way?" | `why` |
+| "What could break if I change this?" | `blast-radius` |
+| "Is it faster now?" (when Claude reports a number it measured) | `benchmark-checklist` |
+| "The total is wrong. Reproduce it with a test and fix it." | `tdd` |
+
+**Suggested first.** These start several subagents and use many tokens, so Claude suggests one and waits for your answer.
+
+| When you ask, for example | Skill |
+|---|---|
+| "Add this feature, with the UI and tests." | `poteto-mode` |
+| "Think through the types and modules before coding." | `architect` |
+| "Review this carefully before I merge." | `interrogate` |
+| "Write several versions and pick the best." | `arena` |
+| "Do the same fix in these 50 packages." | `swarm` |
+| "Migrate everything to TypeScript." | `figure-it-out` |
+
+- Answer "yes" to start the skill, or "no" to have the work done without it.
+- If you say not to ask, or that you are about to leave, Claude starts the skill without waiting. For example: "Finish this by morning. I am going to bed."
+- Small edits and simple lookups, such as reading one setting, do not use pstack.
+- This is an instruction to the model, not a fixed rule, so Claude can miss a case or pick another skill. You can always name the skill yourself, for example "use `interrogate`".
+- To change what is automatic and what is suggested, move rows between the two tables in `.claude/skills/pstack-auto/SKILL.md`.
+- `.claude/settings.json` allows Claude to read the pstack files without a permission prompt. It takes effect after you trust the folder in Claude Code.
+
+You can also type the commands:
+
 | Command | Purpose |
 |---|---|
-| `/pstack:poteto-help` | Ask which skill fits your task. Start here. |
+| `/pstack:poteto-help` | Ask which skill fits your task |
 | `/pstack:poteto-mode` | Work on a non-trivial task with the full pstack workflow |
 | `/pstack:setup-pstack` | Choose which model each role uses |
 
@@ -56,12 +88,12 @@ claude plugin uninstall pstack@pstack-jp --scope project
 claude plugin marketplace remove pstack-jp --scope project
 ```
 
-Check that `.claude/settings.json` no longer mentions `pstack-jp`. Then delete this document, its translation, and the links to them.
+Delete `.claude/skills/pstack-auto/` and the `permissions` entry for `pstack-jp` in `.claude/settings.json`. Check that `.claude/settings.json` no longer mentions `pstack-jp`. Then delete this document, its translation, and the links to them.
 
 ## Why pstack-jp
 
 The original pstack is published in English in [cursor/plugins](https://github.com/cursor/plugins). [backnotprop/pstack](https://github.com/backnotprop/pstack) mirrors it and makes it work in more agents, and pstack-jp translates that mirror into Japanese. pstack-jp takes in the mirror's changes every week, but the pin above keeps them out of this template until you update it.
 
-To use the English original instead, follow [Remove](#remove) up to the check of `.claude/settings.json`, then add `cursor/plugins` and install `pstack@cursor-plugins` in the same way. Do not enable both, because they share the name `pstack`.
+To use the English original instead, follow [Remove](#remove) up to the check of `.claude/settings.json`, then add `cursor/plugins` and install `pstack@cursor-plugins` in the same way. Automatic use works only with pstack-jp, because `pstack-auto` reads its files. Do not enable both, because they share the name `pstack`.
 
 pstack is available under the MIT License.

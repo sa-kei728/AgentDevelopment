@@ -4,7 +4,7 @@
 
 このテンプレートは、pstack の日本語版である [pstack-jp](https://github.com/sa-kei728/pstack-jp) を、Claude Code のプラグインとして宣言しています。pstack は、AI を使った開発のためのスキル60個とサブエージェント2個をまとめたものです。スキル名とコマンドは英語、指示の内容は日本語です。pstack のファイルはリポジトリに含めていません。
 
-普段は素のエージェントを使い、より厳密な進め方が必要な作業で pstack を使ってください。
+pstack のコマンドを覚えたり入力したりする必要はありません。普段の言葉で頼めば、合うスキルがあるときに Claude Code が選びます。詳しくは[使い方](#使い方)を参照してください。
 
 ## 導入
 
@@ -23,9 +23,41 @@ claude plugin install pstack@pstack-jp --scope project
 
 ## 使い方
 
+いつもどおり、やりたいことを言葉で伝えてください。どの pstack スキルが合うか、先に確認するかどうかは、プロジェクトのスキル [`pstack-auto`](../../.claude/skills/pstack-auto/SKILL.md) が Claude Code に指示します。
+
+**確認なしで使うもの**：どのスキルを使うかを、Claude が1行で知らせます。
+
+| 頼み方の例 | スキル |
+|---|---|
+| 「ログインはどういう仕組み?」「このコードはどこに置くべき?」 | `how` |
+| 「なぜこの書き方になっているの?」 | `why` |
+| 「ここを変えたら何が壊れる?」 | `blast-radius` |
+| 「速くなった?」(Claude が測った数値を報告するとき) | `benchmark-checklist` |
+| 「合計がおかしい。テストで再現して直して」 | `tdd` |
+
+**先に提案するもの**：複数のサブエージェントを動かし、トークンを多く使うため、Claude が提案して返事を待ちます。
+
+| 頼み方の例 | スキル |
+|---|---|
+| 「この機能を追加して。画面とテストも」 | `poteto-mode` |
+| 「コードを書く前に、型とモジュールの分け方を考えて」 | `architect` |
+| 「マージ前にしっかりレビューして」 | `interrogate` |
+| 「何案か作って、一番いいものを選んで」 | `arena` |
+| 「この50個のパッケージに同じ修正をして」 | `swarm` |
+| 「全部 TypeScript に移行して」 | `figure-it-out` |
+
+- 「はい」と答えるとスキルを使って始めます。「いいえ」と答えると、スキルなしで作業します。
+- 確認は不要だと伝えた場合や、これから席を離れると伝えた場合は、返事を待たずに始めます。例：「朝までに終わらせておいて。もう寝ます」
+- 小さな修正や、設定値を1つ調べるような簡単な確認では、pstack を使いません。
+- これはモデルへの指示であり、必ず守られる仕組みではありません。見落としたり、別のスキルを選んだりすることもあります。「`interrogate` を使って」のように、自分でスキルを指定することもできます。
+- 自動で使うものと提案するものを変えるには、`.claude/skills/pstack-auto/SKILL.md` の2つの表の間で行を移します。
+- `.claude/settings.json` で、Claude が pstack のファイルを確認なしで読めるようにしています。この設定は、Claude Code でフォルダーを信頼した後に有効になります。
+
+コマンドを入力して使うこともできます。
+
 | コマンド | 用途 |
 |---|---|
-| `/pstack:poteto-help` | 作業に合うスキルを尋ねる。最初はここから |
+| `/pstack:poteto-help` | 作業に合うスキルを尋ねる |
 | `/pstack:poteto-mode` | 複雑な作業を pstack の一連の手順で進める |
 | `/pstack:setup-pstack` | 役割ごとに使うモデルを選ぶ |
 
@@ -56,12 +88,12 @@ claude plugin uninstall pstack@pstack-jp --scope project
 claude plugin marketplace remove pstack-jp --scope project
 ```
 
-`.claude/settings.json` に `pstack-jp` の記述が残っていないことを確認します。その後、この文書と英語版、それらへのリンクを削除してください。
+`.claude/skills/pstack-auto/` と、`.claude/settings.json` の `permissions` にある `pstack-jp` の項目を削除します。`.claude/settings.json` に `pstack-jp` の記述が残っていないことを確認します。その後、この文書と英語版、それらへのリンクを削除してください。
 
 ## pstack-jp を使う理由
 
 元の pstack は、[cursor/plugins](https://github.com/cursor/plugins) で英語版が公開されています。[backnotprop/pstack](https://github.com/backnotprop/pstack) はそのミラーで、より多くのエージェントで動くように手を加えたものです。pstack-jp は、このミラーを日本語にしています。pstack-jp はミラーの更新を毎週取り込みますが、上記のとおり固定しているため、固定先を更新するまでこのテンプレートには反映されません。
 
-英語版を使う場合は、[取り外し](#取り外し)の手順を `.claude/settings.json` の確認まで行い、同じ方法で `cursor/plugins` を追加して `pstack@cursor-plugins` を導入してください。どちらも名前が `pstack` なので、両方を同時に有効にしないでください。
+英語版を使う場合は、[取り外し](#取り外し)の手順を `.claude/settings.json` の確認まで行い、同じ方法で `cursor/plugins` を追加して `pstack@cursor-plugins` を導入してください。`pstack-auto` は pstack-jp のファイルを読むため、スキルの自動選択は pstack-jp でだけ動きます。どちらも名前が `pstack` なので、両方を同時に有効にしないでください。
 
 pstack は MIT License で公開されています。
