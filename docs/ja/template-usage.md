@@ -13,6 +13,7 @@
 | `CLAUDE.md` | Claude Code に `AGENTS.md` を読み込ませる |
 | `.claude/settings.json` | [pstack プラグイン](harness.md)の宣言と、そのファイルの読み取り許可 |
 | `.claude/skills/pstack-auto/` | Claude Code が [pstack のスキルを選ぶ](harness.md#使い方)ための指示 |
+| `.claude/skills/refine-requirements/` | [要求を見直す](#要求の見直し)手順と、どのプロジェクトでも共通の9つの指標 |
 | `docs/` | 英語の文書 |
 | `docs/ja/` | 日本語訳(英語版と同じファイル名) |
 | `scripts/` | [開発ツール](tools.md)の導入スクリプト |
@@ -32,11 +33,30 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 
 - [ ] `README.md` と `README.ja.md` を記入する。
 - [ ] `AGENTS.md` にプロジェクトの概要とコマンドを記入する。
+- [ ] 最初の要求を `docs/requirements.md` に書く。エージェントに、スキル `refine-requirements` に従うよう頼む。要求を書かないプロジェクトでは、このスキルと `AGENTS.md` のルールを削除する。
 - [ ] 必要なら `LICENSE` を追加する。テンプレートには含まれていない。
 - [ ] 使用する言語に合わせて `.gitignore` に除外設定を追加する。
 - [ ] pstack を使い続けるか決める。外す手順は [harness.md](harness.md#取り外し) を参照。
 - [ ] 日英併記が不要なら、`README.ja.md` と `docs/ja/`、それらへのリンク、`AGENTS.md` の翻訳ルールを削除する。
 - [ ] `docs/template-usage.md` と `docs/ja/template-usage.md`、README からのリンクを削除する。
+
+## 要求の見直し
+
+スキル [`refine-requirements`](../../.claude/skills/refine-requirements/SKILL.md) は、要求の書き方、漏れと矛盾の探し方、次の9つの指標の数え方をエージェントに指示します。
+
+1. 理由がある要求
+2. 内容が1つだけの要求
+3. 意見に頼らず合否を決められる要求
+4. 完了した機能の要求のうち、受け入れ条件がすべて確かめるもの
+5. 通ったテストに書かれている受け入れ条件
+6. 決める場所が書かれている仮の数値
+7. 要求か、ない理由がある品質特性(ISO/IEC 25010:2023)
+8. 答えのある、インターフェースごとの異常な場合
+9. 解決していない矛盾
+
+1つのプロジェクトだけで数え方を変えないでください。結果を比べられなくなります。変えるときは、先にこのテンプレートのスキルを直し、ほかのプロジェクトにファイルをコピーします。
+
+実例は [zephyr-runtime-inspector](https://github.com/sa-kei728/zephyr-runtime-inspector/blob/main/docs/requirements.md) にあります。指標の一部を検査するスクリプトもあります。
 
 ## 言語の方針
 
