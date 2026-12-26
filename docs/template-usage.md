@@ -13,6 +13,7 @@ This template provides a starting point for agent-driven development in any lang
 | `CLAUDE.md` | Makes Claude Code load `AGENTS.md` |
 | `.claude/settings.json` | Declares the [pstack plugin](harness.md) and lets Claude Code read its files |
 | `.claude/skills/pstack-auto/` | Lets Claude Code [pick a pstack skill](harness.md#use) for you |
+| `.claude/skills/refine-requirements/` | Steps to [refine requirements](#refine-requirements), with nine indicators that are the same in every project |
 | `docs/` | Documents in English |
 | `docs/ja/` | Japanese translations, with the same file names |
 | `scripts/` | Installers for the [development tools](tools.md) |
@@ -32,11 +33,30 @@ If you maintain the template, first turn on **Settings > General > Template repo
 
 - [ ] Fill in `README.md` and `README.ja.md`.
 - [ ] Fill in the project summary and commands in `AGENTS.md`.
+- [ ] Write the first requirements in `docs/requirements.md`. Ask the agent to follow the skill `refine-requirements`. If the project needs no requirements, delete the skill and its rule in `AGENTS.md`.
 - [ ] Add a `LICENSE` file if you need one. The template does not include one.
 - [ ] Add ignore rules for your language to `.gitignore`.
 - [ ] Decide whether to keep pstack. To remove it, see [harness.md](harness.md#remove).
 - [ ] If the project is not bilingual, delete `README.ja.md` and `docs/ja/`, the links to them, and the translation rules in `AGENTS.md`.
 - [ ] Delete `docs/template-usage.md`, `docs/ja/template-usage.md`, and the README links to them.
+
+## Refine requirements
+
+The skill [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) tells the agent how to write requirements, how to look for gaps and contradictions, and how to count nine indicators:
+
+1. Requirements with a reason
+2. Requirements with only one demand
+3. Requirements that pass or fail without an opinion
+4. Requirements of finished features that acceptance conditions check completely
+5. Acceptance conditions that a passing test names
+6. Provisional numbers that name where they will be decided
+7. Quality characteristics of ISO/IEC 25010:2023 with a requirement, or a reason for none
+8. Failure cases of each interface with an answer
+9. Open contradictions
+
+Do not change how an indicator is counted in one project only. The results could no longer be compared. Change the skill in this template first, then copy the file to the other projects.
+
+[zephyr-runtime-inspector](https://github.com/sa-kei728/zephyr-runtime-inspector/blob/main/docs/requirements.md) is an example (in Japanese). It also has a script that checks some of the indicators.
 
 ## Language policy
 
