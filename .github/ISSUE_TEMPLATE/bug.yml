@@ -1,0 +1,40 @@
+name: 不具合 / Bug
+description: 仕様や文書のとおりに動かない / Something does not work as documented
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        このIssueは公開されます。パスワード、トークン、個人の情報、社内のアドレスを書かないでください。
+        This issue may be public. Do not include passwords, tokens, personal data, or internal addresses.
+  - type: textarea
+    attributes:
+      label: 起きたこと
+      description: 表示されたメッセージは、そのまま貼ってください。 / What happened. Paste messages as they are.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 期待した動作
+      description: 仕様か文書のどこにそう書いてあるかも、分かれば書いてください。 / What you expected, and where it is documented.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 再現手順
+      description: 毎回起きるか、ときどきかも書いてください。再現できないときは、分かっている条件を書いてください。 / Steps, and how often it happens.
+      placeholder: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 環境
+      description: 版、OS、使った機器やシミュレーター / Version, operating system, and device or simulator
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 影響と回避策
+      description: 何ができなくなるか。避ける方法があるか。 / What it prevents, and a way around it

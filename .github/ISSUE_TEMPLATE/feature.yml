@@ -1,0 +1,35 @@
+name: 開発アイテム / Feature
+description: 新しい機能、または今の機能の変更 / A new feature, or a change of one
+type: Feature
+body:
+  - type: textarea
+    attributes:
+      label: 目的
+      description: 誰の、どんな困りごとを解決するか。 / Whose problem it solves
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 対応事項
+      description: やること。大きいものはTaskに分けて、sub-issueにします。 / Work items
+      placeholder: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 機能に紐づく要求
+      description: 要求仕様のID。まだない要求は「新規」と書き、文と理由を書きます。 / Requirements, with their IDs
+      placeholder: "- REQ-001: "
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Acceptance Criteria
+      description: 満たしたかどうかを、意見に頼らず判定できる条件。異常な場合も書きます。 / Conditions that anybody can judge
+      placeholder: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 対象外と未決事項
+      description: 今回やらないことと、まだ決まっていないこと。 / What is left out, and what is still open

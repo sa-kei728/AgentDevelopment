@@ -14,6 +14,8 @@ This template provides a starting point for agent-driven development in any lang
 | `.claude/settings.json` | Declares the [pstack plugin](harness.md) and lets Claude Code read its files |
 | `.claude/skills/pstack-auto/` | Lets Claude Code [pick a pstack skill](harness.md#use) for you |
 | `.claude/skills/refine-requirements/` | Steps to [refine requirements](#refine-requirements), with nine indicators that are the same in every project |
+| `.claude/skills/track-work/` | Rules to [record work in issues](#track-work-in-issues) |
+| `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | Forms for issues and pull requests, in Japanese with short English descriptions |
 | `docs/` | Documents in English |
 | `docs/ja/` | Japanese translations, with the same file names |
 | `scripts/` | Installers for the [development tools](tools.md) |
@@ -34,6 +36,7 @@ If you maintain the template, first turn on **Settings > General > Template repo
 - [ ] Fill in `README.md` and `README.ja.md`.
 - [ ] Fill in the project summary and commands in `AGENTS.md`.
 - [ ] Write the first requirements in `docs/requirements.md`. Ask the agent to follow the skill `refine-requirements`. If the project needs no requirements, delete the skill and its rule in `AGENTS.md`.
+- [ ] Check that **Issues** is on in the settings of the repository. If the project does not use issues, delete `.github/ISSUE_TEMPLATE/`, the skill `track-work`, and its rule in `AGENTS.md`.
 - [ ] Add a `LICENSE` file if you need one. The template does not include one.
 - [ ] Add ignore rules for your language to `.gitignore`.
 - [ ] Decide whether to keep pstack. To remove it, see [harness.md](harness.md#remove).
@@ -56,7 +59,19 @@ The skill [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md
 
 Do not change how an indicator is counted in one project only. The results could no longer be compared. Change the skill in this template first, then copy the file to the other projects.
 
-[zephyr-runtime-inspector](https://github.com/sa-kei728/zephyr-runtime-inspector/blob/main/docs/requirements.md) is an example (in Japanese). It also has a script that checks some of the indicators.
+[runtime-inspector-for-zephyr](https://github.com/sa-kei728/runtime-inspector-for-zephyr/blob/main/docs/requirements.md) is an example (in Japanese). It also has a script that checks some of the indicators.
+
+## Track work in issues
+
+People use the forms, and agents follow the skill [`track-work`](../.claude/skills/track-work/SKILL.md). Both ask for the same sections, so change them together.
+
+| Type | For | Main sections |
+|---|---|---|
+| Bug | Something does not work as documented | What happened, what you expected, steps, environment |
+| Feature | New or changed behaviour | Work items, requirements, acceptance criteria |
+| Task | Work that came up and is left for later | What to do, why, when it is done |
+
+GitHub sets the type from the form. The types exist in every organization and personal account.
 
 ## Language policy
 
