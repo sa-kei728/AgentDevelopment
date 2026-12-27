@@ -14,6 +14,17 @@ Agents read [AGENTS.md](../AGENTS.md) every time, so a rule that they must follo
 | Write requirements that can be judged, with a reason, and count the nine indicators | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) |
 | When all open work waits for something outside the project, review the requirements and propose what to do next | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) |
 | Record bugs, features, and later work as issues with a type | [`track-work`](../.claude/skills/track-work/SKILL.md) |
+| Leave issues with the label `agent:ready`, and their pull requests, to the Agent Dispatcher | [Issues of the Agent Dispatcher](#issues-of-the-agent-dispatcher) |
+
+### Issues of the Agent Dispatcher
+
+The Agent Dispatcher is a program that starts an agent for each issue that the user approved with the label `agent:ready`. When another session works on the same issue, the work is done twice, and one of the two results is thrown away. A project without this label needs nothing from this section.
+
+- Look at the labels before you start on an issue. Leave it alone when it has the label, also while its pull request waits for a review. The branch of that pull request is `agent/issue-<number>`.
+- You may comment and review, and merge when the user agreed. Do not commit to the branch, and do not open a second pull request for the issue.
+- When the pull request needs a correction, write it as a review comment, and ask the user whether to approve the rework. The Dispatcher starts it when the label is taken off and put on again.
+- Take the issue over only when the user asks for it. Remove the label first, so that the Dispatcher stops.
+- The agent that the Dispatcher started for an issue works on that issue as usual.
 
 ## 2. Pull requests
 
