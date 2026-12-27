@@ -1,0 +1,20 @@
+# Proposes updates once a month. A person looks at them in the monthly inspection; docs/rules.md has the rules.
+# Updates that fix a known vulnerability do not wait for the schedule.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Add one entry for each package manager of the project, for example:
+  # - package-ecosystem: npm # or pip, cargo, gomod, ...
+  #   directory: /
+  #   schedule:
+  #     interval: monthly
+  #   groups:
+  #     npm:
+  #       patterns: ["*"]

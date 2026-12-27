@@ -1,0 +1,85 @@
+# Rules of Development and Maintenance
+
+[日本語](ja/rules.md)
+
+A list of the rules of this project, from the first change to the time after a release. Sections 1 to 3 sum up rules whose details are somewhere else. If they disagree, the other document is right. Sections 4 to 8 are the source of their rules. Change them to fit the project.
+
+Agents read [AGENTS.md](../AGENTS.md) every time, so a rule that they must follow is there too, in short.
+
+## 1. Work
+
+| Rule | Details |
+|---|---|
+| Keep each change small. Run the checks before you call it done, and say what was not checked | [AGENTS.md](../AGENTS.md) |
+| Write requirements that can be judged, with a reason, and count the nine indicators | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) |
+| When all open work waits for something outside the project, review the requirements and propose what to do next | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) |
+| Record bugs, features, and later work as issues with a type | [`track-work`](../.claude/skills/track-work/SKILL.md) |
+
+## 2. Pull requests
+
+- `main` changes only through pull requests, and only when the checks have passed.
+- Use the sections of the [template](../.github/pull_request_template.md).
+- A person agrees to the content before the merge. After that, GitHub may merge it by itself when the checks pass.
+
+## 3. What must not become public
+
+Never write passwords, keys, personal data, or internal addresses into a commit or an issue. They stay in the history after you delete them.
+
+## 4. Releases
+
+- Versions look like `v1.2.3`. Until 1.0, a new feature or an incompatible change raises the middle number, and only corrections raise the last one. Write here what has to be true before 1.0.
+- A person agrees before a version is tagged, and again before it is published.
+- Never move or delete the tag of a release. If something fails after the tag, correct it and use the next version. One name must not stand for two contents.
+- When a release has a serious problem, do not delete it. Write the problem, the versions that have it, and what to do instead at the top of its notes. Publish a corrected version, and link to it. If it is a vulnerability, publish the corrected version first.
+
+## 5. Support
+
+Only the newest release gets fixes. [SECURITY.md](../SECURITY.md) says how to report a vulnerability in private.
+
+## 6. Updates
+
+- [Dependabot](../.github/dependabot.yml) proposes updates of dependencies and GitHub Actions once a month, in groups. Nothing is merged without a person. If a check fails, leave out only the part that causes it.
+- An update that fixes a known vulnerability comes at once. Look at it first.
+- Support one version of a large base, such as a framework or an operating system, at a time. Raise it in a change of its own, with an issue: read its migration guide, run every test, and record the decision.
+
+## 7. Monthly inspection
+
+On the 1st of each month, GitHub Actions creates an issue `定期点検` from [this list](../.github/inspection.md), unless the last one is still open. Tick only what is done. What takes longer becomes its own issue.
+
+In a public repository, GitHub [stops scheduled workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) after 60 days without activity. After a long break, start it again:
+
+```sh
+gh workflow enable inspection.yml
+gh workflow run inspection.yml
+```
+
+## 8. Settings on GitHub
+
+No file holds these settings, so this table does. Update it when you change one.
+
+| Setting | Value | Reason |
+|---|---|---|
+| Ruleset for `main` | Pull request and checks required, no force push, no deletion | No untested change, and the history stays |
+| Ruleset for tags `v*` | No change, no deletion | See [Releases](#4-releases) |
+| Auto-merge, and deletion of merged branches | On | No waiting for checks |
+| Dependabot alerts and security updates | On | See [Updates](#6-updates) |
+| Secret scanning and push protection | On | See [section 3](#3-what-must-not-become-public) |
+| Private vulnerability reporting | On | See [Support](#5-support) |
+| Default permission of GitHub Actions | Read only | Less damage if a workflow is taken over |
+| Wiki | Not used | See below |
+
+Some of them need a public repository or a paid plan. Write down which ones the project does without.
+
+## 9. Change a rule
+
+Rules are in the repository and not in a wiki. A pull request shows each change, the history keeps the reason, agents read them before they work, and a new repository gets them from the template.
+
+When you add or change a rule, do this in one change:
+
+1. Correct the place that holds the details, or this document if there is none.
+2. Correct the list here.
+3. Put what agents must follow every time into [AGENTS.md](../AGENTS.md), in short.
+4. Write down the reason, where the project records its decisions.
+5. If the rule fits every project, bring it to the template too.
+
+When the same mistake happens twice, first look for a test or a setting that prevents it. More text comes second.

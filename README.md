@@ -32,6 +32,8 @@ Instructions for coding agents are in [AGENTS.md](AGENTS.md).
 
 - [Development tools](docs/tools.md)
 - [Agent harness](docs/harness.md)
+- [Rules of development and maintenance](docs/rules.md)
+- [Security policy](SECURITY.md)
 - [Using this template](docs/template-usage.md) (delete after setup)
 
 ## License
