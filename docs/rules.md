@@ -83,3 +83,20 @@ When you add or change a rule, do this in one change:
 5. If the rule fits every project, bring it to the template too.
 
 When the same mistake happens twice, first look for a test or a setting that prevents it. More text comes second.
+
+### Rules from the template
+
+Other projects bring their rules to the template too. An agent looks for them when it starts work, and before each new task.
+
+Taken in up to this commit of the template: `COMMIT`
+
+```sh
+gh api repos/sa-kei728/AgentDevelopment/compare/COMMIT...main --jq '.commits[].commit.message, .files[].filename'
+```
+
+- Take only what is merged into `main` of the template. An open pull request is not a rule yet.
+- Read each change, and put it into the words and files of this project. Do not copy whole files over text that the project has changed.
+- Leave out what does not fit. Ask the user when a new rule contradicts one of this project.
+- Use a pull request of its own. Correct the commit above in it, and write down what you left out and why.
+
+The template itself does not need this section.
