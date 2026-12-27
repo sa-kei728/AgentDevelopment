@@ -23,6 +23,7 @@
 - Record each bug, feature, and piece of work that you leave for later as a GitHub issue with the type `Bug`, `Feature`, or `Task`, as `.claude/skills/track-work/SKILL.md` says.
 - Use the sections of `.github/pull_request_template.md` for every pull request.
 - Merge a pull request when the user agreed to it in the conversation, such as by answering "OK" to your question. Its checks must have passed. Without that agreement, ask, and go on with work that does not need the merge.
+- In the hours when the user has said that they are away, do not wait for an answer. Go on with the work that you would recommend, and merge its pull requests when their checks have passed. Leave for their return whatever would change a requirement or the overall specification, and also releases, tags, settings, and the use of administrator rights. When they are back, report what you did, what you decided, and what waits. The hours are personal: keep them in the private instructions of the user, not in the repository.
 - Administrators can force push to `main`, push to it directly, and merge without the checks. When you work with such rights, GitHub does not stop you. Never do any of these unless the user explicitly asks for it in the conversation.
 - Run the relevant checks before reporting that work is done. If something was not checked, say so.
 - Never commit secrets, credentials, or personal data.
