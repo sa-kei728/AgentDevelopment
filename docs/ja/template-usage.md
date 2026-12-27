@@ -37,6 +37,7 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 - [ ] `AGENTS.md` にプロジェクトの概要とコマンドを記入する。
 - [ ] 最初の要求を `docs/requirements.md` に書く。エージェントに、スキル `refine-requirements` に従うよう頼む。要求を書かないプロジェクトでは、このスキルと `AGENTS.md` のルールを削除する。
 - [ ] リポジトリの設定で **Issues** が有効か確かめる。issueを使わないプロジェクトでは、`.github/ISSUE_TEMPLATE/`、スキル `track-work`、`AGENTS.md` のルールを削除する。
+- [ ] `AGENTS.md` には、新しい作業のルールを `sa-kei728/AgentDevelopment` にも反映するルールがある。別のリポジトリをテンプレートにしているなら名前を変え、なければこのルールを削除する。
 - [ ] 必要なら `LICENSE` を追加する。テンプレートには含まれていない。
 - [ ] 使用する言語に合わせて `.gitignore` に除外設定を追加する。
 - [ ] pstack を使い続けるか決める。外す手順は [harness.md](harness.md#取り外し) を参照。
@@ -60,6 +61,8 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 1つのプロジェクトだけで数え方を変えないでください。結果を比べられなくなります。変えるときは、先にこのテンプレートのスキルを直し、ほかのプロジェクトにファイルをコピーします。
 
 実例は [runtime-inspector-for-zephyr](https://github.com/sa-kei728/runtime-inspector-for-zephyr/blob/main/docs/requirements.md) にあります。指標の一部を検査するスクリプトもあります。
+
+残りの作業がすべて、配送のようなプロジェクトの外の都合を待っているとき、エージェントは要求も見直し、待つ間に作れるものを提案します。選ぶのは利用者で、選ぶ前には何も作りません。
 
 ## 作業をissueに記録する
 

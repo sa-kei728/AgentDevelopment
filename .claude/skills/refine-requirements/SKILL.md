@@ -1,6 +1,6 @@
 ---
 name: refine-requirements
-description: Finds gaps, vague wording, and contradictions in requirements and specifications, and scores them with nine indicators that are the same in every project. Use when you write the first requirements of a project, when you add or change a requirement, after a few features are finished, before a release, and when the user asks whether requirements are complete, clear, or good enough. It also applies when the user asks for a requirements review or for requirements engineering methods.
+description: Finds gaps, vague wording, and contradictions in requirements and specifications, and scores them with nine indicators that are the same in every project. Use when you write the first requirements of a project, when you add or change a requirement, after a few features are finished, before a release, when all open work waits for something outside the project, and when the user asks whether requirements are complete, clear, or good enough. It also applies when the user asks for a requirements review or for requirements engineering methods.
 ---
 
 # Refine requirements
@@ -72,3 +72,12 @@ Count only requirements that are not withdrawn. Write the count, not only a perc
 - Sort the gaps: close now, plan as a feature, or leave out on purpose. Write the third kind down with its reason.
 - Keep the newest indicators with their date in the requirements document. Give the previous values in the report.
 - Report the contradictions, the gaps by priority, the indicators, the provisional numbers, and what you did not check.
+
+## 7. When all work waits
+
+Waiting is a good time for a review, because nothing else is urgent. Do this when every open item waits for something outside the project, such as a delivery, an answer, or somebody else's release, and the wait is not about to end. Do it once for each wait, and again only when something has changed since.
+
+1. List what waits, and for what.
+2. Look for gaps as in step 3. Also read the open questions of the specifications, the open issues, and what was left out on purpose. Look for goals that the requirements cover only in part.
+3. Propose three to five things that can be built and checked during the wait. For each one, give the gap it closes, who gains from it, how it can be tested now, its size, and its drawbacks. Recommend an order, and name what is not worth doing.
+4. Let the user choose. Then record the choice as in step 6. Do not build anything before that. "Nothing for now" is a good answer too.
