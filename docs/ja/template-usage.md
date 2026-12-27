@@ -14,6 +14,8 @@
 | `.claude/settings.json` | [pstack プラグイン](harness.md)の宣言と、そのファイルの読み取り許可 |
 | `.claude/skills/pstack-auto/` | Claude Code が [pstack のスキルを選ぶ](harness.md#使い方)ための指示 |
 | `.claude/skills/refine-requirements/` | [要求を見直す](#要求の見直し)手順と、どのプロジェクトでも共通の9つの指標 |
+| `.claude/skills/track-work/` | [作業をissueに記録する](#作業をissueに記録する)ルール |
+| `.github/ISSUE_TEMPLATE/`、`.github/pull_request_template.md` | issueとプルリクエストのひな形(日本語。英語の短い説明付き) |
 | `docs/` | 英語の文書 |
 | `docs/ja/` | 日本語訳(英語版と同じファイル名) |
 | `scripts/` | [開発ツール](tools.md)の導入スクリプト |
@@ -34,6 +36,7 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 - [ ] `README.md` と `README.ja.md` を記入する。
 - [ ] `AGENTS.md` にプロジェクトの概要とコマンドを記入する。
 - [ ] 最初の要求を `docs/requirements.md` に書く。エージェントに、スキル `refine-requirements` に従うよう頼む。要求を書かないプロジェクトでは、このスキルと `AGENTS.md` のルールを削除する。
+- [ ] リポジトリの設定で **Issues** が有効か確かめる。issueを使わないプロジェクトでは、`.github/ISSUE_TEMPLATE/`、スキル `track-work`、`AGENTS.md` のルールを削除する。
 - [ ] 必要なら `LICENSE` を追加する。テンプレートには含まれていない。
 - [ ] 使用する言語に合わせて `.gitignore` に除外設定を追加する。
 - [ ] pstack を使い続けるか決める。外す手順は [harness.md](harness.md#取り外し) を参照。
@@ -56,7 +59,19 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 
 1つのプロジェクトだけで数え方を変えないでください。結果を比べられなくなります。変えるときは、先にこのテンプレートのスキルを直し、ほかのプロジェクトにファイルをコピーします。
 
-実例は [zephyr-runtime-inspector](https://github.com/sa-kei728/zephyr-runtime-inspector/blob/main/docs/requirements.md) にあります。指標の一部を検査するスクリプトもあります。
+実例は [runtime-inspector-for-zephyr](https://github.com/sa-kei728/runtime-inspector-for-zephyr/blob/main/docs/requirements.md) にあります。指標の一部を検査するスクリプトもあります。
+
+## 作業をissueに記録する
+
+人はひな形を使い、エージェントはスキル [`track-work`](../../.claude/skills/track-work/SKILL.md) に従います。どちらも同じ項目を求めるので、変えるときは両方を直してください。
+
+| 型 | 使うとき | 主な項目 |
+|---|---|---|
+| Bug | 文書のとおりに動かない | 起きたこと、期待した動作、再現手順、環境 |
+| Feature | 新しい動作、または動作の変更 | 対応事項、機能に紐づく要求、Acceptance Criteria |
+| Task | 作業中に見つかり、後でやること | やること、理由ときっかけ、完了の条件 |
+
+型は、ひな形からGitHubが自動で付けます。組織でも個人のアカウントでも使えます。
 
 ## 言語の方針
 

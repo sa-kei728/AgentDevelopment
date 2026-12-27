@@ -1,0 +1,25 @@
+name: 作業 / Task
+description: 作業中に見つかった、後でやること / Work that came up and is not done now
+type: Task
+body:
+  - type: textarea
+    attributes:
+      label: やること
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 理由ときっかけ
+      description: なぜ必要か。どの作業で見つかったか。 / Why it is needed, and where it came up
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 完了の条件
+      placeholder: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: いつまでに
+      description: 期限、または「次のリリースの前」のようなきっかけ。 / A date, or an event
