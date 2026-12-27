@@ -20,6 +20,7 @@ Agents read [AGENTS.md](../AGENTS.md) every time, so a rule that they must follo
 - `main` changes only through pull requests, and only when the checks have passed.
 - Use the sections of the [template](../.github/pull_request_template.md).
 - A person agrees to the content before the merge. After that, GitHub may merge it by itself when the checks pass.
+- An agent merges it when the user agreed in the conversation. The user does not have to do it by hand.
 
 ## 3. What must not become public
 
