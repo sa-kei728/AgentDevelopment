@@ -51,6 +51,30 @@ If you maintain the template, first turn on **Settings > General > Template repo
 - [ ] If the project is not bilingual, delete `README.ja.md` and `docs/ja/`, the links to them, and the translation rules in `AGENTS.md`.
 - [ ] Delete `docs/template-usage.md`, `docs/ja/template-usage.md`, and the README links to them.
 
+## Bring rules to existing projects
+
+A rule goes into the template once. Every project that has the section [Rules from the template](rules.md#rules-from-the-template) then takes it in by itself. Do not keep a list of projects here: it gets old, and it would show the names of private repositories.
+
+A project made before that section existed never looks. When you change a rule in the template, list the projects that use it:
+
+```sh
+gh api graphql --paginate -f query='query($endCursor: String) { viewer { repositories(first: 100, after: $endCursor, ownerAffiliations: OWNER, isArchived: false) {
+  pageInfo { hasNextPage endCursor }
+  nodes { nameWithOwner createdAt templateRepository { nameWithOwner }
+    agents: object(expression: "HEAD:AGENTS.md") { ... on Blob { text } }
+    rules: object(expression: "HEAD:docs/rules.md") { ... on Blob { text } } } } } }' \
+  --jq '"sa-kei728/AgentDevelopment" as $t | .data.viewer.repositories.nodes[]
+    | select(.nameWithOwner != $t)
+    | select(.templateRepository.nameWithOwner == $t or ((.agents.text // "") | contains($t)))
+    | [.nameWithOwner, .createdAt, (if (.rules.text // "") | contains($t + "/compare/") then "takes in" else "MISSING" end)] | @tsv'
+```
+
+It finds your repositories that GitHub links to the template, and those whose `AGENTS.md` names it. For each one marked `MISSING`, look for an open issue about it, and create a `Task` there if there is none: add the section and its rule in `AGENTS.md`. As `COMMIT`, write the newest commit of the template at the time the project was created, so that nothing in between is lost:
+
+```sh
+gh api "repos/sa-kei728/AgentDevelopment/commits?sha=main&until=CREATED_AT&per_page=1" --jq '.[0].sha'
+```
+
 ## Refine requirements
 
 The skill [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) tells the agent how to write requirements, how to look for gaps and contradictions, and how to count nine indicators:

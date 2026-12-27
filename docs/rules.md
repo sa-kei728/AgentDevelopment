@@ -81,7 +81,7 @@ When you add or change a rule, do this in one change:
 2. Correct the list here.
 3. Put what agents must follow every time into [AGENTS.md](../AGENTS.md), in short.
 4. Write down the reason, where the project records its decisions.
-5. If the rule fits every project, bring it to the template too.
+5. If the rule fits every project, bring it to the template too, and only there. Each project [takes it in](#rules-from-the-template) from the template, so neither the rule nor its pull request names the projects that should get it.
 
 When the same mistake happens twice, first look for a test or a setting that prevents it. More text comes second.
 
@@ -98,6 +98,7 @@ gh api repos/sa-kei728/AgentDevelopment/compare/COMMIT...main --jq '.commits[].c
 - Take only what is merged into `main` of the template. An open pull request is not a rule yet.
 - Read each change, and put it into the words and files of this project. Do not copy whole files over text that the project has changed.
 - Leave out what does not fit. Ask the user when a new rule contradicts one of this project.
+- When the table of [settings](#8-settings-on-github) changed, make the setting on GitHub too. A merge does not do that.
 - Use a pull request of its own. Correct the commit above in it, and write down what you left out and why.
 
-The template itself does not need this section.
+The template itself does not need this section. There, look for projects that lack it instead, as `docs/template-usage.md` of the template says.

@@ -51,6 +51,30 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 - [ ] 日英併記が不要なら、`README.ja.md` と `docs/ja/`、それらへのリンク、`AGENTS.md` の翻訳ルールを削除する。
 - [ ] `docs/template-usage.md` と `docs/ja/template-usage.md`、README からのリンクを削除する。
 
+## 既存のプロジェクトにルールを届ける
+
+ルールは、テンプレートに一度だけ加えます。[テンプレートのルールを取り込む](rules.md#テンプレートのルールを取り込む)の節があるプロジェクトは、それを自分で取り込みます。プロジェクトの一覧は、ここに書きません。古くなるうえ、非公開のリポジトリの名前が見えてしまうためです。
+
+この節ができる前に作ったプロジェクトは、新しいルールを探しません。テンプレートのルールを変えたときは、テンプレートを使うプロジェクトを調べます。
+
+```sh
+gh api graphql --paginate -f query='query($endCursor: String) { viewer { repositories(first: 100, after: $endCursor, ownerAffiliations: OWNER, isArchived: false) {
+  pageInfo { hasNextPage endCursor }
+  nodes { nameWithOwner createdAt templateRepository { nameWithOwner }
+    agents: object(expression: "HEAD:AGENTS.md") { ... on Blob { text } }
+    rules: object(expression: "HEAD:docs/rules.md") { ... on Blob { text } } } } } }' \
+  --jq '"sa-kei728/AgentDevelopment" as $t | .data.viewer.repositories.nodes[]
+    | select(.nameWithOwner != $t)
+    | select(.templateRepository.nameWithOwner == $t or ((.agents.text // "") | contains($t)))
+    | [.nameWithOwner, .createdAt, (if (.rules.text // "") | contains($t + "/compare/") then "takes in" else "MISSING" end)] | @tsv'
+```
+
+自分のリポジトリのうち、GitHubがテンプレートと結び付けているものと、`AGENTS.md` にテンプレートの名前があるものが出ます。`MISSING` と出たリポジトリでは、この件の開いているissueを探し、なければ `Task` を作ります。内容は、この節と `AGENTS.md` のルールを加えることです。`COMMIT` には、プロジェクトを作った時点で最新だったテンプレートのコミットを書きます。その後の変更を漏らさないためです。
+
+```sh
+gh api "repos/sa-kei728/AgentDevelopment/commits?sha=main&until=CREATED_AT&per_page=1" --jq '.[0].sha'
+```
+
 ## 要求の見直し
 
 スキル [`refine-requirements`](../../.claude/skills/refine-requirements/SKILL.md) は、要求の書き方、漏れと矛盾の探し方、次の9つの指標の数え方をエージェントに指示します。
