@@ -41,6 +41,7 @@ If you maintain the template, first turn on **Settings > General > Template repo
 - [ ] Write the first requirements in `docs/requirements.md`. Ask the agent to follow the skill `refine-requirements`. If the project needs no requirements, delete the skill and its rule in `AGENTS.md`.
 - [ ] Check that **Issues** is on in the settings of the repository. If the project does not use issues, delete `.github/ISSUE_TEMPLATE/`, the skill `track-work`, and its rule in `AGENTS.md`.
 - [ ] `AGENTS.md` tells the agent to bring new rules of work back to `sa-kei728/AgentDevelopment`. If your template is another repository, change the name. If you have none, delete the rule.
+- [ ] In `docs/rules.md`, replace `COMMIT` under "Rules from the template" with the newest commit of the template, so that agents can find what is new later. Without a template, delete that section and its rule in `AGENTS.md`.
 - [ ] Read `docs/rules.md`, change it to fit the project, and make the settings of its table on GitHub. Settings do not come with a template.
 - [ ] Add the package managers of the project to `.github/dependabot.yml`.
 - [ ] Try the monthly inspection with `gh workflow run inspection.yml`. If you do not want it, delete `.github/workflows/inspection.yml`, `.github/inspection.md`, and their rules in `AGENTS.md` and `docs/rules.md`.
