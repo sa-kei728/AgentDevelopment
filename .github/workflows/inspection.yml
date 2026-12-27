@@ -24,8 +24,9 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          open=$(gh issue list --author "app/github-actions" --state open --limit 100 --json title,url \
-            --jq '.[] | select(.title | startswith("定期点検")) | .url')
+          # Not "gh issue list --author", which does not find the issues of GitHub Actions.
+          open=$(gh api --paginate "repos/$GH_REPO/issues?state=open&creator=github-actions%5Bbot%5D" \
+            --jq '.[] | select(.title | startswith("定期点検")) | .html_url')
           if [ -n "$open" ]; then
             echo "Still open: $open"
             exit 0
