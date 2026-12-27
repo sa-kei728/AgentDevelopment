@@ -37,6 +37,7 @@ If you maintain the template, first turn on **Settings > General > Template repo
 - [ ] Fill in the project summary and commands in `AGENTS.md`.
 - [ ] Write the first requirements in `docs/requirements.md`. Ask the agent to follow the skill `refine-requirements`. If the project needs no requirements, delete the skill and its rule in `AGENTS.md`.
 - [ ] Check that **Issues** is on in the settings of the repository. If the project does not use issues, delete `.github/ISSUE_TEMPLATE/`, the skill `track-work`, and its rule in `AGENTS.md`.
+- [ ] `AGENTS.md` tells the agent to bring new rules of work back to `sa-kei728/AgentDevelopment`. If your template is another repository, change the name. If you have none, delete the rule.
 - [ ] Add a `LICENSE` file if you need one. The template does not include one.
 - [ ] Add ignore rules for your language to `.gitignore`.
 - [ ] Decide whether to keep pstack. To remove it, see [harness.md](harness.md#remove).
@@ -60,6 +61,8 @@ The skill [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md
 Do not change how an indicator is counted in one project only. The results could no longer be compared. Change the skill in this template first, then copy the file to the other projects.
 
 [runtime-inspector-for-zephyr](https://github.com/sa-kei728/runtime-inspector-for-zephyr/blob/main/docs/requirements.md) is an example (in Japanese). It also has a script that checks some of the indicators.
+
+When all open work waits for something outside the project, such as a delivery, the agent also reviews the requirements and proposes what could be built in the meantime. You choose, and nothing is built before that.
 
 ## Track work in issues
 
