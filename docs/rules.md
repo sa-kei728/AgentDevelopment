@@ -22,6 +22,7 @@ Agents read [AGENTS.md](../AGENTS.md) every time, so a rule that they must follo
 - Use the sections of the [template](../.github/pull_request_template.md).
 - A person agrees to the content before the merge. After that, GitHub may merge it by itself when the checks pass.
 - An agent merges it when the user agreed in the conversation. The user does not have to do it by hand.
+- In the hours when the user has said that they are away, an agent goes on with the work that it would recommend, and merges its pull requests when the checks have passed. It leaves for later whatever would change a requirement or the overall specification, and also releases, tags, settings, and the use of administrator rights. It reports afterwards. The hours are personal, so they are in the private instructions of the user, not here.
 
 ## 3. What must not become public
 
