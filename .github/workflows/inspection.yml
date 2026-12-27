@@ -1,0 +1,37 @@
+# Creates the issue of the monthly inspection from .github/inspection.md, unless an earlier one is still open.
+# docs/rules.md says what to do with it. GitHub stops the schedule after 60 days without activity in the repository.
+name: inspection
+
+on:
+  schedule:
+    - cron: "23 0 1 * *" # 09:23 in Japan. The start of an hour is busy, and runs are late then.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: inspection
+
+jobs:
+  issue:
+    name: Create the issue
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          open=$(gh issue list --author "app/github-actions" --state open --limit 100 --json title,url \
+            --jq '.[] | select(.title | startswith("定期点検")) | .url')
+          if [ -n "$open" ]; then
+            echo "Still open: $open"
+            exit 0
+          fi
+          gh api "repos/$GH_REPO/issues" -f type=Task -f title="定期点検 $(TZ=Asia/Tokyo date +%Y-%m)" \
+            -F body=@.github/inspection.md --jq .html_url
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

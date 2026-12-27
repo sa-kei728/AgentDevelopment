@@ -24,6 +24,9 @@
 - Use the sections of `.github/pull_request_template.md` for every pull request.
 - Run the relevant checks before reporting that work is done. If something was not checked, say so.
 - Never commit secrets, credentials, or personal data.
+- `docs/rules.md` lists every rule, and holds the ones for versions, releases, updates, and the settings on GitHub. Read it before you do such work. When a rule or a setting changes, update it in the same change.
+- When you start work, look for an open issue `定期点検` (monthly inspection), and tell the user when there is one.
+- Never move or delete a tag of a release. If something fails after the tag, fix it and use the next version.
 - When the user asks for a new rule of work, or changes one, also open a pull request with it in the template repository `sa-kei728/AgentDevelopment`, in words that fit every project. If a rule makes sense only in this project, say so instead.
 
 ## Documentation

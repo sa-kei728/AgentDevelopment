@@ -32,6 +32,8 @@
 
 - [開発ツール](docs/ja/tools.md)
 - [エージェントハーネス](docs/ja/harness.md)
+- [開発と保守のルール](docs/ja/rules.md)
+- [脆弱性の報告](SECURITY.md)
 - [テンプレートの使い方](docs/ja/template-usage.md)(初期設定が終わったら削除)
 
 ## ライセンス

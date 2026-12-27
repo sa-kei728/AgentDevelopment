@@ -16,7 +16,10 @@ This template provides a starting point for agent-driven development in any lang
 | `.claude/skills/refine-requirements/` | Steps to [refine requirements](#refine-requirements), with nine indicators that are the same in every project |
 | `.claude/skills/track-work/` | Rules to [record work in issues](#track-work-in-issues) |
 | `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | Forms for issues and pull requests, in Japanese with short English descriptions |
-| `docs/` | Documents in English |
+| `.github/dependabot.yml` | Proposes updates once a month |
+| `.github/workflows/inspection.yml`, `.github/inspection.md` | Creates an issue for the monthly inspection, in Japanese |
+| `SECURITY.md` | How to report a vulnerability |
+| `docs/` | Documents in English, with the [rules of development and maintenance](rules.md) |
 | `docs/ja/` | Japanese translations, with the same file names |
 | `scripts/` | Installers for the [development tools](tools.md) |
 | `.editorconfig`, `.gitattributes`, `.gitignore` | Language-independent defaults |
@@ -38,6 +41,9 @@ If you maintain the template, first turn on **Settings > General > Template repo
 - [ ] Write the first requirements in `docs/requirements.md`. Ask the agent to follow the skill `refine-requirements`. If the project needs no requirements, delete the skill and its rule in `AGENTS.md`.
 - [ ] Check that **Issues** is on in the settings of the repository. If the project does not use issues, delete `.github/ISSUE_TEMPLATE/`, the skill `track-work`, and its rule in `AGENTS.md`.
 - [ ] `AGENTS.md` tells the agent to bring new rules of work back to `sa-kei728/AgentDevelopment`. If your template is another repository, change the name. If you have none, delete the rule.
+- [ ] Read `docs/rules.md`, change it to fit the project, and make the settings of its table on GitHub. Settings do not come with a template.
+- [ ] Add the package managers of the project to `.github/dependabot.yml`.
+- [ ] Try the monthly inspection with `gh workflow run inspection.yml`. If you do not want it, delete `.github/workflows/inspection.yml`, `.github/inspection.md`, and their rules in `AGENTS.md` and `docs/rules.md`.
 - [ ] Add a `LICENSE` file if you need one. The template does not include one.
 - [ ] Add ignore rules for your language to `.gitignore`.
 - [ ] Decide whether to keep pstack. To remove it, see [harness.md](harness.md#remove).

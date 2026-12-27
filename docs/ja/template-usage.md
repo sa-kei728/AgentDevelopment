@@ -16,7 +16,10 @@
 | `.claude/skills/refine-requirements/` | [要求を見直す](#要求の見直し)手順と、どのプロジェクトでも共通の9つの指標 |
 | `.claude/skills/track-work/` | [作業をissueに記録する](#作業をissueに記録する)ルール |
 | `.github/ISSUE_TEMPLATE/`、`.github/pull_request_template.md` | issueとプルリクエストのひな形(日本語。英語の短い説明付き) |
-| `docs/` | 英語の文書 |
+| `.github/dependabot.yml` | 部品の更新を月に1回提案する |
+| `.github/workflows/inspection.yml`、`.github/inspection.md` | 毎月の定期点検のissueを作る(日本語) |
+| `SECURITY.md` | 脆弱性の報告方法 |
+| `docs/` | 英語の文書。[開発と保守のルール](rules.md)を含む |
 | `docs/ja/` | 日本語訳(英語版と同じファイル名) |
 | `scripts/` | [開発ツール](tools.md)の導入スクリプト |
 | `.editorconfig`、`.gitattributes`、`.gitignore` | 言語に依存しない既定の設定 |
@@ -38,6 +41,9 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 - [ ] 最初の要求を `docs/requirements.md` に書く。エージェントに、スキル `refine-requirements` に従うよう頼む。要求を書かないプロジェクトでは、このスキルと `AGENTS.md` のルールを削除する。
 - [ ] リポジトリの設定で **Issues** が有効か確かめる。issueを使わないプロジェクトでは、`.github/ISSUE_TEMPLATE/`、スキル `track-work`、`AGENTS.md` のルールを削除する。
 - [ ] `AGENTS.md` には、新しい作業のルールを `sa-kei728/AgentDevelopment` にも反映するルールがある。別のリポジトリをテンプレートにしているなら名前を変え、なければこのルールを削除する。
+- [ ] `docs/rules.md` を読み、プロジェクトに合わせて直し、表のとおりにGitHubを設定する。設定はテンプレートから引き継がれない。
+- [ ] 使うパッケージマネージャーを `.github/dependabot.yml` に加える。
+- [ ] `gh workflow run inspection.yml` で定期点検を試す。使わないなら、`.github/workflows/inspection.yml` と `.github/inspection.md`、`AGENTS.md` と `docs/rules.md` のルールを削除する。
 - [ ] 必要なら `LICENSE` を追加する。テンプレートには含まれていない。
 - [ ] 使用する言語に合わせて `.gitignore` に除外設定を追加する。
 - [ ] pstack を使い続けるか決める。外す手順は [harness.md](harness.md#取り外し) を参照。
