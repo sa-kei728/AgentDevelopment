@@ -13,6 +13,7 @@ Agents read [AGENTS.md](../AGENTS.md) every time, so a rule that they must follo
 | Keep each change small. Run the checks before you call it done, and say what was not checked | [AGENTS.md](../AGENTS.md) |
 | Write requirements that can be judged, with a reason, and count the nine indicators | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) |
 | When all open work waits for something outside the project, review the requirements and propose what to do next | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) |
+| When the user has to fill in a web page, give a link that fills in what the site supports, and say what is left to enter by hand | [AGENTS.md](../AGENTS.md) |
 | Record bugs, features, and later work as issues with a type | [`track-work`](../.claude/skills/track-work/SKILL.md) |
 | Leave issues with the label `agent:ready`, and their pull requests, to the Agent Dispatcher | [Issues of the Agent Dispatcher](#issues-of-the-agent-dispatcher) |
 | Write each decision in a file of its own, named after its issue, and keep work that has an issue out of the work log | [Records of changes](#records-of-changes) |
