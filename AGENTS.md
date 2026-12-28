@@ -14,6 +14,7 @@
 - Build:
 - Test:
 - Lint and format:
+- Check documents: `python3 scripts/check_docs.py`
 
 ## Working rules
 
