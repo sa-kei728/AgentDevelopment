@@ -16,7 +16,7 @@ Agents read `AGENTS.md` every time, so a rule that they must follow is there too
 | When the user has to fill in a web page, give a link that fills in what the site supports, and say what is left to enter by hand | [AGENTS.md](../AGENTS.md) |
 | Record bugs, features, and later work as issues with a type | [`track-work`](../.claude/skills/track-work/SKILL.md) |
 | Leave issues with the label `agent:ready`, and their pull requests, to the Agent Dispatcher | [Issues of the Agent Dispatcher](#issues-of-the-agent-dispatcher) |
-| Show with labels and comments which agent works on what, and what waits for the user | [Who works on what](#who-works-on-what) |
+| Show with labels and comments which agent works on what, what waits for the user, and what only the user can do | [Who works on what](#who-works-on-what) |
 | Write each decision in a file of its own, named after its issue, and keep work that has an issue out of the work log | [Records of changes](#records-of-changes) |
 | Keep functions simple, give them types, and write each value in one place. Let the CI check it | [Maintenance of the code](#maintenance-of-the-code) |
 | Describe the commands, APIs, and file formats that others use in one place, and change it together with the code | [Specifications of interfaces](#specifications-of-interfaces) |
@@ -40,11 +40,14 @@ Several agents can work in one repository at the same time, and on GitHub all of
 | `agent:ready` | The Agent Dispatcher has the issue | Only when the user approved it | See [above](#issues-of-the-agent-dispatcher) |
 | `agent:chat` | An agent in a chat session works on it | Before the work starts | After the merge, or when the work stops |
 | `needs:user` | It waits for an answer of the user | When you ask | When the answer is there |
+| `user:todo` | Only the user can do it, and it can wait | When you see that it needs a person | When the user has done it |
 
 - Before you start, read the labels and the newest comments of the issue, and the list of open pull requests. When another agent has the issue, leave it alone and tell the user. When a pull request changes the same functions, agree with its agent on the order, or ask the user.
 - With `agent:chat`, write a comment: which session it is, what it will do, and the name of the branch. Then read the comments again. If another session was faster, it keeps the issue.
 - Work without an issue gets a draft pull request with the label, as soon as there is a first commit.
 - `needs:user` belongs on the pull request if there is one, and otherwise on the issue. Write the question there in one line.
+- `user:todo` belongs on issues with work that only a person can do, such as a purchase, a test with real hardware, or a decision that stops nobody now. When work waits for the answer, use `needs:user` instead. When only a part needs a person, make that part an issue of its own.
+- With `user:todo`, write a comment that starts with `人の作業:`. Say in its first line what to do first, and when it becomes possible. When that changes, write a new comment. Agents leave these issues alone, and they never get `agent:ready`.
 - When you merge a pull request, write a comment in it: which session merged it, and what the user agreed to. Do not copy the conversation.
 - The repository can be public. In these comments, do not write personal data, or names of private projects, also when they are part of the name of the session.
 - A label can stay behind when a session ends. When nothing has happened for 24 hours, ask the user before you take the issue over.
@@ -54,6 +57,7 @@ The user sees everything that is in progress or waits for an answer, in all repo
 
 ```text
 is:open user:OWNER label:"needs:user"
+is:open user:OWNER label:"user:todo"
 is:open user:OWNER label:"agent:chat","agent:ready"
 ```
 
@@ -62,7 +66,10 @@ Create the labels once in each repository:
 ```sh
 gh label create "agent:chat" --color 1D76DB --description "An agent in a chat session works on it"
 gh label create "needs:user" --color D93F0B --description "Waits for an answer of the user"
+gh label create "user:todo" --color FBCA04 --description "Only the user can do it, and it can wait"
 ```
+
+Every Friday at about 18:23 in Japan, GitHub Actions writes the open issues with `user:todo` into a comment of the issue `人の作業の一覧`, with the first line of each `人の作業:` comment. It writes nothing when there are none. The owner of the repository is assigned to that issue, so GitHub notifies them, also on a phone with the GitHub app. If an organization owns the repository, put the name of a person into `.github/workflows/user-todo.yml`. The schedule can stop like that of the [monthly inspection](#7-monthly-inspection).
 
 ### Records of changes
 

@@ -18,6 +18,7 @@ This template provides a starting point for agent-driven development in any lang
 | `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | Forms for issues and pull requests, in Japanese with short English descriptions |
 | `.github/dependabot.yml` | Proposes updates once a month |
 | `.github/workflows/inspection.yml`, `.github/inspection.md` | Creates an issue for the monthly inspection, in Japanese |
+| `.github/workflows/user-todo.yml` | Reminds the user once a week of what only a person can do, in Japanese |
 | `.github/workflows/docs.yml`, `scripts/check_docs.py` | Check that both languages have the same structure, and that links and named sections exist |
 | `SECURITY.md` | How to report a vulnerability |
 | `docs/` | Documents in English, with the [rules of development and maintenance](rules.md) |
@@ -44,9 +45,10 @@ If you maintain the template, first turn on **Settings > General > Template repo
 - [ ] `AGENTS.md` tells the agent to bring new rules of work back to `sa-kei728/AgentDevelopment`. If your template is another repository, change the name. If you have none, delete the rule.
 - [ ] In `docs/rules.md`, replace `COMMIT` under "Rules from the template" with the newest commit of the template, so that agents can find what is new later. Without a template, delete that section and its rule in `AGENTS.md`.
 - [ ] Read `docs/rules.md`, change it to fit the project, and make the settings of its table on GitHub. Settings do not come with a template. Make the rulesets that [protect `main`](rules.md#protection-of-main) before the first pull request is merged, and let the one for `main` require the check `Documents`.
-- [ ] Create the labels `agent:chat` and `needs:user` with the commands under [Who works on what](rules.md#who-works-on-what). Do not rely on labels coming with a template.
+- [ ] Create the labels `agent:chat`, `needs:user`, and `user:todo` with the commands under [Who works on what](rules.md#who-works-on-what). Do not rely on labels coming with a template.
 - [ ] Add the package managers of the project to `.github/dependabot.yml`.
 - [ ] Try the monthly inspection with `gh workflow run inspection.yml`. If you do not want it, delete `.github/workflows/inspection.yml`, `.github/inspection.md`, and their rules in `AGENTS.md` and `docs/rules.md`.
+- [ ] Look at the day and the time of the weekly reminder in `.github/workflows/user-todo.yml`. If you do not want it, delete the file and its paragraph in `docs/rules.md`.
 - [ ] Add a `LICENSE` file if you need one. The template does not include one.
 - [ ] Add ignore rules for your language to `.gitignore`.
 - [ ] Decide whether to keep pstack. To remove it, see [harness.md](harness.md#remove).

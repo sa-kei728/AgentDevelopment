@@ -16,7 +16,7 @@
 | 利用者がWebの画面に入力するときは、サイトが対応する項目を入力済みにしたリンクを渡し、手で入力する残りを伝える | [AGENTS.md](../../AGENTS.md) |
 | 不具合、機能、後でやることは、型を付けたissueに記録する | [`track-work`](../../.claude/skills/track-work/SKILL.md) |
 | `agent:ready` の付いたissueとそのプルリクエストは、Agent Dispatcherに任せる | [Agent Dispatcherのissue](#agent-dispatcherのissue) |
-| どのエージェントが何をしているか、何が利用者を待っているかを、ラベルとコメントで示す | [誰が何をしているか](#誰が何をしているか) |
+| どのエージェントが何をしているか、何が利用者を待っているか、何が利用者にしかできないかを、ラベルとコメントで示す | [誰が何をしているか](#誰が何をしているか) |
 | 決定は、issueの番号を付けた1件ずつのファイルに書く。issueのある作業は、作業記録に書かない | [変更の記録](#変更の記録) |
 | 関数は単純にし、型を付け、同じ値は1か所に書く。CIで確かめる | [コードの保守](#コードの保守) |
 | コマンド、API、ファイルの形式など、外から使うものの仕様は1か所にまとめ、コードと一緒に直す | [インターフェイスの仕様](#インターフェイスの仕様) |
@@ -40,11 +40,14 @@ Agent Dispatcherは、利用者がラベル `agent:ready` で許可したissue�
 | `agent:ready` | Agent Dispatcherの担当 | 利用者が許可したときだけ | [上の節](#agent-dispatcherのissue)を参照 |
 | `agent:chat` | チャットのセッションのエージェントが作業中 | 作業を始める前 | マージした後、または作業をやめるとき |
 | `needs:user` | 利用者の返事を待っている | 質問するとき | 返事をもらったとき |
+| `user:todo` | 利用者にしかできず、急がない | 人の作業が要ると分かったとき | 利用者が終えたとき |
 
 - 始める前に、issueのラベルと最新のコメント、開いているプルリクエストの一覧を読みます。ほかのエージェントが担当していれば手を付けず、利用者に伝えます。同じ関数を変えるプルリクエストがあれば、その担当のエージェントと順番を決めるか、利用者に聞きます。
 - `agent:chat` を付けるときは、どのセッションか、何をするか、ブランチの名前をコメントに書きます。書いた後にコメントを読み直し、ほかのセッションが先に書いていれば、そちらに任せます。
 - issueのない作業は、最初のコミットができたらすぐに下書きのプルリクエストを作り、ラベルを付けます。
 - `needs:user` は、プルリクエストがあればプルリクエストに、なければissueに付けます。質問を1行でそこに書きます。
+- `user:todo` は、人にしかできない作業のissueに付けます。たとえば、買い物、実機での確認、今は誰も止めていない判断です。作業が返事を待っているときは、代わりに `needs:user` を使います。人の作業が一部だけなら、そこを別のissueに分けます。
+- `user:todo` を付けるときは、`人の作業:` で始まるコメントを書きます。最初の行に、まず何をするかと、いつできるようになるかを書きます。変わったら、新しいコメントを書きます。エージェントはこのissueに手を付けず、`agent:ready` も付けません。
 - プルリクエストをマージしたら、どのセッションがマージしたか、利用者が何を了承したかを、そのコメントに書きます。会話は写しません。
 - リポジトリは公開されていることがあります。これらのコメントに、個人情報と、非公開のプロジェクトの名前を書きません。セッションの名前に入っているときも同じです。
 - セッションが終わっても、ラベルが残ることがあります。24時間動きがないときは、利用者に聞いてから引き継ぎます。
@@ -54,6 +57,7 @@ Agent Dispatcherは、利用者がラベル `agent:ready` で許可したissue�
 
 ```text
 is:open user:OWNER label:"needs:user"
+is:open user:OWNER label:"user:todo"
 is:open user:OWNER label:"agent:chat","agent:ready"
 ```
 
@@ -62,7 +66,10 @@ is:open user:OWNER label:"agent:chat","agent:ready"
 ```sh
 gh label create "agent:chat" --color 1D76DB --description "An agent in a chat session works on it"
 gh label create "needs:user" --color D93F0B --description "Waits for an answer of the user"
+gh label create "user:todo" --color FBCA04 --description "Only the user can do it, and it can wait"
 ```
+
+毎週金曜の18時23分ごろに、GitHub Actionsが、`user:todo` の付いた開いているissueを、issue「人の作業の一覧」にコメントします。それぞれに、`人の作業:` のコメントの最初の行を添えます。1件もなければ書きません。リポジトリの所有者がこのissueの担当になるので、GitHubから通知が届きます。GitHubのアプリがあれば、スマートフォンにも届きます。所有者が組織のときは、`.github/workflows/user-todo.yml` に人の名前を書きます。この定期実行も、[定期点検](#7-定期点検)と同じように止まることがあります。
 
 ### 変更の記録
 

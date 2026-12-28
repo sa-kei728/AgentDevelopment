@@ -1,0 +1,58 @@
+# Once a week, writes what only the user can do into one issue, so that GitHub notifies the user.
+# docs/rules.md says more under "Who works on what". GitHub stops the schedule after 60 days without activity.
+name: user-todo
+
+on:
+  schedule:
+    - cron: "23 9 * * 5" # Friday 18:23 in Japan.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: user-todo
+
+jobs:
+  list:
+    name: Write the list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - shell: bash # With pipefail, unlike the default.
+        run: |
+          numbers=$(gh api --paginate "repos/$GH_REPO/issues?state=open&labels=user:todo&direction=asc" \
+            --jq '.[] | select(.pull_request | not) | .number')
+          if [ -z "$numbers" ]; then
+            echo "Nothing waits for the user."
+            exit 0
+          fi
+
+          echo "人にしかできない作業が、次のとおり残っています。" > list.md
+          echo >> list.md
+          for number in $numbers; do
+            gh api "repos/$GH_REPO/issues/$number" --jq '"- #\(.number) \(.title)"' >> list.md
+            # Only from people of the project: in a public repository, everybody can write a comment.
+            note=$(gh api --paginate "repos/$GH_REPO/issues/$number/comments" --jq '.[]
+              | select(.author_association | IN("OWNER", "MEMBER", "COLLABORATOR"))
+              | select(.body | startswith("人の作業:"))
+              | "\(.body | split("\n")[0] | sub("^人の作業: *"; "") | rtrimstr("\r"))(\(.created_at[0:10])から)"' | tail -n 1)
+            echo "  - ${note:-何をするかが、まだ書かれていません}" >> list.md
+          done
+          cat list.md
+
+          # Not "gh issue list --author", which does not find the issues of GitHub Actions.
+          issue=$(gh api --paginate "repos/$GH_REPO/issues?state=open&creator=github-actions%5Bbot%5D" \
+            --jq '.[] | select(.title == "人の作業の一覧") | .number' | tail -n 1)
+          if [ -z "$issue" ]; then
+            # The owner is assigned, as GitHub then sends a notification for each comment.
+            issue=$(gh api "repos/$GH_REPO/issues" -f type=Task -f title="人の作業の一覧" -f "assignees[]=$OWNER" \
+              -f body="ラベル\`user:todo\`の付いたissueを、毎週金曜にコメントで知らせます。開いたままにしてください。ルールは\`docs/rules.md\`にあります。" \
+              --jq .number)
+          fi
+          gh api "repos/$GH_REPO/issues/$issue/comments" -F body=@list.md --jq .html_url
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
