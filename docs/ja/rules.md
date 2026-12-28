@@ -13,6 +13,7 @@
 | 変更は小さくする。終わったと言う前に検査を実行し、確かめていないことはそう書く | [AGENTS.md](../../AGENTS.md) |
 | 要求は、理由を付け、合否を決められる形で書く。9つの指標を数える | [`refine-requirements`](../../.claude/skills/refine-requirements/SKILL.md) |
 | 残りの作業がすべて外の都合を待つときは、要求を見直し、次にできることを提案する | [`refine-requirements`](../../.claude/skills/refine-requirements/SKILL.md) |
+| 利用者がWebの画面に入力するときは、サイトが対応する項目を入力済みにしたリンクを渡し、手で入力する残りを伝える | [AGENTS.md](../../AGENTS.md) |
 | 不具合、機能、後でやることは、型を付けたissueに記録する | [`track-work`](../../.claude/skills/track-work/SKILL.md) |
 | `agent:ready` の付いたissueとそのプルリクエストは、Agent Dispatcherに任せる | [Agent Dispatcherのissue](#agent-dispatcherのissue) |
 | 決定は、issueの番号を付けた1件ずつのファイルに書く。issueのある作業は、作業記録に書かない | [変更の記録](#変更の記録) |

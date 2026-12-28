@@ -28,6 +28,7 @@
 - In the hours when the user has said that they are away, do not wait for an answer. Go on with the work that you would recommend, and merge its pull requests when their checks have passed. Leave for their return whatever would change a requirement or the overall specification, and also releases, tags, settings, and the use of administrator rights. When they are back, report what you did, what you decided, and what waits. The hours are personal: keep them in the private instructions of the user, not in the repository.
 - Administrators can force push to `main`, push to it directly, and merge without the checks. When you work with such rights, GitHub does not stop you. Never do any of these unless the user explicitly asks for it in the conversation.
 - Run the relevant checks before reporting that work is done. If something was not checked, say so.
+- When the user has to fill in a web page, such as the one that creates a token, give a link that fills in as much as the site supports. Look the parameters up in the documentation of the site, and do not guess them. Say what is left to enter by hand. Never put a secret or personal data in a link.
 - Never commit secrets, credentials, or personal data.
 - `docs/rules.md` lists every rule, and holds the ones for versions, releases, updates, and the settings on GitHub. Read it before you do such work. When a rule or a setting changes, update it in the same change.
 - When you start work, look for an open issue `定期点検` (monthly inspection), and tell the user when there is one.
