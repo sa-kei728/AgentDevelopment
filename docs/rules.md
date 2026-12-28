@@ -23,7 +23,7 @@ Agents read [AGENTS.md](../AGENTS.md) every time, so a rule that they must follo
 The Agent Dispatcher is a program that starts an agent for each issue that the user approved with the label `agent:ready`. When another session works on the same issue, the work is done twice, and one of the two results is thrown away. A project without this label needs nothing from this section.
 
 - Look at the labels before you start on an issue. Leave it alone when it has the label, also while its pull request waits for a review. The branch of that pull request is `agent/issue-<number>`.
-- You may comment and review, and merge when the user agreed. Do not commit to the branch, and do not open a second pull request for the issue.
+- You may comment and review, and merge when the user agreed. Do not commit to the branch, except to bring `main` in before the merge, and do not open a second pull request for the issue.
 - When the pull request needs a correction, write it as a review comment, and ask the user whether to approve the rework. The Dispatcher starts it when the label is taken off and put on again.
 - Take the issue over only when the user asks for it. Remove the label first, so that the Dispatcher stops.
 - The agent that the Dispatcher started for an issue works on that issue as usual.
@@ -55,6 +55,8 @@ The rulesets in the table of [settings](#8-settings-on-github) make GitHub enfor
 - Never switch off or loosen a ruleset, and never add an exemption, to get a change merged. Repair what fails instead.
 - An agent changes a ruleset only when the user agreed to it in the conversation. Correct the table at the same time.
 - Where the plan has no rulesets, such as for a private repository on the free plan, write that next to the table.
+- The checks may run only on pull requests, and not again on `main` after the merge. Then a branch must contain the newest `main` before it is merged, so that the checks have seen what `main` becomes. Let the ruleset require it, or look before each merge: `gh api "repos/{owner}/{repo}/compare/main...<branch>" --jq .behind_by` must print `0`. If it does not, run `gh pr update-branch <number>`, and wait for the checks.
+- When a slow check cannot find anything in a change, such as a test of the screens in a change of documents, leave out the steps of the job, and let the job pass. Do not leave out the whole workflow with a path filter: GitHub then waits for the required check forever. List the files that the check may ignore, and not the ones that it needs, so that a forgotten file runs the check.
 
 Compare the rulesets with the table after each change, and in the [monthly inspection](#7-monthly-inspection):
 
