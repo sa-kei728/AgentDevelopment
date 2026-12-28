@@ -11,7 +11,7 @@ If the project has no requirements document yet, create `docs/requirements.md` w
 
 ## 0. Settle the concept
 
-Steps 1 to 6 check how requirements are written. They do not notice when the whole idea is wrong: a project can fill all nine indicators and still make something that nobody wants. So settle the concept first. Do this for a new project, when the user is not happy with the result as a whole, and before a [frozen project](../freeze-project/SKILL.md) goes on.
+Steps 1 to 6 check how requirements are written. They do not notice when the whole idea is wrong: a project can fill all nine indicators and still make something that nobody wants. So settle the concept first. Do this for a new project, when the user is not happy with the result as a whole, and before a [frozen project](../freeze-project/SKILL.md) goes on. A project that was under way before this step existed writes the section at its next review of the requirements: take what its documents already say, and ask the user about the rest. Its work does not wait for that.
 
 Put a section about the concept at the top of `docs/requirements.md`, with these seven points. For each one, write the answer and what it is based on.
 
