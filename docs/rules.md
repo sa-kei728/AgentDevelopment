@@ -46,6 +46,25 @@ When several changes are open at the same time and each one adds to the end of t
 - An agent merges it when the user agreed in the conversation. The user does not have to do it by hand.
 - In the hours when the user has said that they are away, an agent goes on with the work that it would recommend, and merges its pull requests when the checks have passed. It leaves for later whatever would change a requirement or the overall specification, and also releases, tags, settings, and the use of administrator rights. It reports afterwards. The hours are personal, so they are in the private instructions of the user, not here.
 
+### Protection of `main`
+
+The rulesets in the table of [settings](#8-settings-on-github) make GitHub enforce the first of these rules. The rules hold also where GitHub does not enforce them.
+
+- Make the rulesets when the repository is new, before its first pull request is merged. Require a check of the CI as soon as there is one.
+- A ruleset knows a check only by its name. When a pull request renames or removes a required check, GitHub waits for the old name forever. Let the new check pass there first, then change the ruleset, and then merge. A check that is added is not required until you add it to the ruleset.
+- Never switch off or loosen a ruleset, and never add an exemption, to get a change merged. Repair what fails instead.
+- An agent changes a ruleset only when the user agreed to it in the conversation. Correct the table at the same time.
+- Where the plan has no rulesets, such as for a private repository on the free plan, write that next to the table.
+
+Compare the rulesets with the table after each change, and in the [monthly inspection](#7-monthly-inspection):
+
+```sh
+gh api 'repos/{owner}/{repo}/rulesets' --jq '.[].id' | while read -r id; do
+  gh api "repos/{owner}/{repo}/rulesets/$id" --jq '{name, enforcement, target, exempt: [.bypass_actors[]?.actor_type],
+    rules: [.rules[].type], checks: [.rules[].parameters.required_status_checks[]?.context]}'
+done
+```
+
 ## 3. What must not become public
 
 Never write passwords, keys, personal data, or internal addresses into a commit or an issue. They stay in the history after you delete them.
