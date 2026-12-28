@@ -11,6 +11,8 @@ Agents read `AGENTS.md` every time, so a rule that they must follow is there too
 | Rule | Details |
 |---|---|
 | Keep each change small. Run the checks before you call it done, and say what was not checked | [AGENTS.md](../AGENTS.md) |
+| Settle the concept first, and show one whole result before its parts are built | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md), step 0 |
+| When the development is frozen, look back, write down what has to be clear before it goes on, and bring the lessons to the template | [`freeze-project`](../.claude/skills/freeze-project/SKILL.md) |
 | Write requirements that can be judged, with a reason, and count the nine indicators | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) |
 | When all open work waits for something outside the project, review the requirements and propose what to do next | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) |
 | When the user has to fill in a web page, give a link that fills in what the site supports, and say what is left to enter by hand | [AGENTS.md](../AGENTS.md) |
