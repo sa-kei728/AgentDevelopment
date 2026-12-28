@@ -104,7 +104,7 @@ When all open work waits for something outside the project, such as a delivery, 
 
 ## Freeze a project
 
-When you stop a project, the agent follows the skill [`freeze-project`](../.claude/skills/freeze-project/SKILL.md). It stops the work, says so in the repository, looks back on the course, writes down what has to be clear before the project or a similar one goes on, and brings the general lessons to this template. Only you end a freeze.
+When you stop a project, the agent follows the skill [`freeze-project`](../.claude/skills/freeze-project/SKILL.md). It stops the work, the monthly inspection, and the pull requests of Dependabot, says so in the repository, looks back on the course, writes down what has to be clear before the project or a similar one goes on, and brings the general lessons to this template. Only you end a freeze.
 
 ## Track work in issues
 
