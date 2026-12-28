@@ -42,7 +42,7 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 - [ ] リポジトリの設定で **Issues** が有効か確かめる。issueを使わないプロジェクトでは、`.github/ISSUE_TEMPLATE/`、スキル `track-work`、`AGENTS.md` のルールを削除する。
 - [ ] `AGENTS.md` には、新しい作業のルールを `sa-kei728/AgentDevelopment` にも反映するルールがある。別のリポジトリをテンプレートにしているなら名前を変え、なければこのルールを削除する。
 - [ ] `docs/rules.md` の「Rules from the template」にある `COMMIT` を、テンプレートの最新のコミットに書き換える。後から増えたルールを、エージェントが見つけるために使う。テンプレートがなければ、この節と `AGENTS.md` のルールを削除する。
-- [ ] `docs/rules.md` を読み、プロジェクトに合わせて直し、表のとおりにGitHubを設定する。設定はテンプレートから引き継がれない。
+- [ ] `docs/rules.md` を読み、プロジェクトに合わせて直し、表のとおりにGitHubを設定する。設定はテンプレートから引き継がれない。[`main` を保護する](rules.md#main-の保護)rulesetは、最初のプルリクエストをマージする前に作る。
 - [ ] 使うパッケージマネージャーを `.github/dependabot.yml` に加える。
 - [ ] `gh workflow run inspection.yml` で定期点検を試す。使わないなら、`.github/workflows/inspection.yml` と `.github/inspection.md`、`AGENTS.md` と `docs/rules.md` のルールを削除する。
 - [ ] 必要なら `LICENSE` を追加する。テンプレートには含まれていない。
