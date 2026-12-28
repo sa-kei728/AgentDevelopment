@@ -19,6 +19,7 @@ Agents read [AGENTS.md](../AGENTS.md) every time, so a rule that they must follo
 | Show with labels and comments which agent works on what, and what waits for the user | [Who works on what](#who-works-on-what) |
 | Write each decision in a file of its own, named after its issue, and keep work that has an issue out of the work log | [Records of changes](#records-of-changes) |
 | Keep functions simple, give them types, and write each value in one place. Let the CI check it | [Maintenance of the code](#maintenance-of-the-code) |
+| Describe the commands, APIs, and file formats that others use in one place, and change it together with the code | [Specifications of interfaces](#specifications-of-interfaces) |
 
 ### Issues of the Agent Dispatcher
 
@@ -83,6 +84,18 @@ Long functions, missing types, and values that are written twice come in with si
 - **Editor:** keep the settings and the recommended extensions of the editor in the repository, so that completion and "Go to definition" work after the project is opened. Say what has to be built first.
 
 When a project already has code, do not wait until all of it follows the rules. Put the old problems on a list, such as the bulk suppressions of ESLint, or a count for each file. The check fails when a list would have to grow, and also when it can shrink, so that it stays true. Never add to a list to get a new change to pass. Make an issue for the rest, and do not mix that work into other changes.
+
+### Specifications of interfaces
+
+An interface is what a program or a person outside the repository relies on, and what two parts of the project agree on when each can be replaced without the other: commands and their options, an HTTP API, a protocol, the format of a saved file, a library, or a setting. When its description is spread over the specifications of the features, nobody sees the whole, and a change misses a place. A project without interfaces needs nothing from this section.
+
+- **One place:** the folder `docs/interfaces/`, with one document for each kind, such as `cli.md` and `http-api.md`. It is the source of truth. Write names, types, units, defaults, errors, and exit codes so that somebody can use the interface without reading the code.
+- **No copies:** the specification of a feature says why, how it behaves, and when it is accepted, and links to the document of the interface. Instructions for users stay in the guides.
+- **Same change:** change the document together with the interface. Write a new interface there before you build it.
+- **Check:** a test compares the names in the document with the code, such as commands, options, paths, and fields, and fails when only one of them changes. Compare the explanations by reading the difference. When a tool already makes the document from the code, use that instead of the test.
+- **Incompatible changes:** follow the rule for [versions](#4-releases), and say in the release notes what the user has to do. Raise the number of the format or the protocol when it has one.
+
+When a project already has interfaces, list in this section where each one is described now, and make an issue for bringing them together. Until then, that list says what to change.
 
 ## 2. Pull requests
 
