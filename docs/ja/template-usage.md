@@ -21,7 +21,7 @@
 | `.github/workflows/docs.yml`、`scripts/check_docs.py` | 日英の文書の構成がそろっていること、リンク先と名前を挙げた節があることを検査する |
 | `SECURITY.md` | 脆弱性の報告方法 |
 | `docs/` | 英語の文書。[開発と保守のルール](rules.md)を含む |
-| `docs/ja/` | 日本語訳(英語版と同じファイル名) |
+| `docs/ja/` | 日本語訳(英語版と同じサブフォルダーとファイル名) |
 | `scripts/setup.sh`、`scripts/setup.ps1` | [開発ツール](tools.md)の導入スクリプト |
 | `.editorconfig`、`.gitattributes`、`.gitignore` | 言語に依存しない既定の設定 |
 
@@ -38,7 +38,7 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 ## 新しいリポジトリのチェックリスト
 
 - [ ] `README.md` と `README.ja.md` を記入する。
-- [ ] `AGENTS.md` にプロジェクトの概要とコマンドを記入する。
+- [ ] `AGENTS.md` に、プロジェクトの概要とコマンド、1つの言語だけで書く文書を記入する。
 - [ ] 最初の要求を `docs/requirements.md` に書く。エージェントに、スキル `refine-requirements` に従うよう頼む。要求を書かないプロジェクトでは、このスキルと `AGENTS.md` のルールを削除する。
 - [ ] リポジトリの設定で **Issues** が有効か確かめる。issueを使わないプロジェクトでは、`.github/ISSUE_TEMPLATE/`、スキル `track-work`、`AGENTS.md` のルールを削除する。
 - [ ] `AGENTS.md` には、新しい作業のルールを `sa-kei728/AgentDevelopment` にも反映するルールがある。別のリポジトリをテンプレートにしているなら名前を変え、なければこのルールを削除する。
@@ -111,4 +111,4 @@ gh api "repos/sa-kei728/AgentDevelopment/commits?sha=main&until=CREATED_AT&per_p
 
 ## 言語の方針
 
-英語版を正本とします。日本語で読む場合は `README.ja.md` から始めると、ほかの文書は `docs/ja/` にまとまっています。変更するときは、両方の言語を同時に更新してください。
+英語版を正本とします。日本語で読む場合は `README.ja.md` から始めると、ほかの文書は `docs/ja/` にまとまっています。変更するときは、両方の言語を同時に更新してください。サブフォルダーも同じです。`docs/interfaces/cli.md` の翻訳は `docs/ja/interfaces/cli.md` です。決定の記録のように、プロジェクトの中でだけ読む文書は、1つの言語だけでもかまいません。その文書は `AGENTS.md` に書いてください。

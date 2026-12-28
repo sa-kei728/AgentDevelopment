@@ -21,7 +21,7 @@ This template provides a starting point for agent-driven development in any lang
 | `.github/workflows/docs.yml`, `scripts/check_docs.py` | Check that both languages have the same structure, and that links and named sections exist |
 | `SECURITY.md` | How to report a vulnerability |
 | `docs/` | Documents in English, with the [rules of development and maintenance](rules.md) |
-| `docs/ja/` | Japanese translations, with the same file names |
+| `docs/ja/` | Japanese translations, with the same subfolders and file names |
 | `scripts/setup.sh`, `scripts/setup.ps1` | Installers for the [development tools](tools.md) |
 | `.editorconfig`, `.gitattributes`, `.gitignore` | Language-independent defaults |
 
@@ -38,7 +38,7 @@ If you maintain the template, first turn on **Settings > General > Template repo
 ## Checklist for a new repository
 
 - [ ] Fill in `README.md` and `README.ja.md`.
-- [ ] Fill in the project summary and commands in `AGENTS.md`.
+- [ ] Fill in the project summary and commands in `AGENTS.md`, and the documents that are in one language only.
 - [ ] Write the first requirements in `docs/requirements.md`. Ask the agent to follow the skill `refine-requirements`. If the project needs no requirements, delete the skill and its rule in `AGENTS.md`.
 - [ ] Check that **Issues** is on in the settings of the repository. If the project does not use issues, delete `.github/ISSUE_TEMPLATE/`, the skill `track-work`, and its rule in `AGENTS.md`.
 - [ ] `AGENTS.md` tells the agent to bring new rules of work back to `sa-kei728/AgentDevelopment`. If your template is another repository, change the name. If you have none, delete the rule.
@@ -111,4 +111,4 @@ GitHub sets the type from the form. The types exist in every organization and pe
 
 ## Language policy
 
-English is the source of truth. Japanese readers can start from `README.ja.md` and find everything else in `docs/ja/`. Update both languages in the same change.
+English is the source of truth. Japanese readers can start from `README.ja.md` and find everything else in `docs/ja/`. Update both languages in the same change. This includes subfolders: the translation of `docs/interfaces/cli.md` is `docs/ja/interfaces/cli.md`. Documents that only the project itself reads, such as its decisions, can be in one language. Name them in `AGENTS.md`.

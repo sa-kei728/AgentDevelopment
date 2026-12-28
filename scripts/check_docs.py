@@ -42,7 +42,8 @@ def translations(root: Path) -> list[tuple[Path, Path]]:
     if (root / "README.ja.md").exists():
         pairs.append((root / "README.md", root / "README.ja.md"))
     if (root / "docs/ja").is_dir():
-        pairs += [(root / "docs" / path.name, path) for path in sorted((root / "docs/ja").glob("*.md"))]
+        folder = root / "docs/ja"
+        pairs += [(root / "docs" / path.relative_to(folder), path) for path in sorted(folder.rglob("*.md"))]
     return pairs
 
 
