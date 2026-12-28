@@ -2,9 +2,9 @@
 
 [日本語](ja/rules.md)
 
-A list of the rules of this project, from the first change to the time after a release. Sections 1 to 3 sum up rules whose details are somewhere else. If they disagree, the other document is right. Sections 4 to 8 are the source of their rules. Change them to fit the project.
+A list of the rules of this project, from the first change to the time after a release. The source of a rule is the place that holds its details. In section 1, the column "Details" names it: another document, or a part of that section. Sections 2 and 3 sum up [AGENTS.md](../AGENTS.md), but "Protection of `main`" has its source here, and so do sections 4 to 8. If a summary and its source disagree, the source is right. Change the rules to fit the project.
 
-Agents read [AGENTS.md](../AGENTS.md) every time, so a rule that they must follow is there too, in short.
+Agents read `AGENTS.md` every time, so a rule that they must follow is there too, in short. Where `AGENTS.md` points here for more, `AGENTS.md` is the summary.
 
 ## 1. Work
 
@@ -133,7 +133,7 @@ Never write passwords, keys, personal data, or internal addresses into a commit 
 
 ## 4. Releases
 
-- Versions look like `v1.2.3`. Until 1.0, a new feature or an incompatible change raises the middle number, and only corrections raise the last one. Write here what has to be true before 1.0.
+- Versions look like `v1.2.3`. Until 1.0, a new feature or an incompatible change raises the middle number, and only corrections raise the last one. A change is incompatible when somebody who uses an [interface](#specifications-of-interfaces) has to change something so that it goes on working. Write here what has to be true before 1.0.
 - A person agrees before a version is tagged, and again before it is published.
 - Never move or delete the tag of a release. If something fails after the tag, correct it and use the next version. One name must not stand for two contents.
 - When a release has a serious problem, do not delete it. Write the problem, the versions that have it, and what to do instead at the top of its notes. Publish a corrected version, and link to it. If it is a vulnerability, publish the corrected version first.

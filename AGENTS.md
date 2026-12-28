@@ -43,8 +43,10 @@
 
 ## Documentation
 
-- English is the source of truth: `README.md` and `docs/*.md`.
-- Japanese translations are `README.ja.md` and `docs/ja/*.md`, with the same file names as the English documents.
+<!-- Name the documents that are in one language only, such as `docs/decisions/`. The rules below are for all others. -->
+
+- English is the source of truth: `README.md` and the documents in `docs/` and its subfolders, such as `docs/interfaces/`.
+- Japanese translations are `README.ja.md` and the documents in `docs/ja/`, with the same subfolders and file names as the English documents.
 - When you change a document, update its translation in the same change.
 - For Japanese readers, start from `README.ja.md` and `docs/ja/`.
 - This file is English only.
