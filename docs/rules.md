@@ -15,6 +15,7 @@ Agents read [AGENTS.md](../AGENTS.md) every time, so a rule that they must follo
 | When all open work waits for something outside the project, review the requirements and propose what to do next | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) |
 | Record bugs, features, and later work as issues with a type | [`track-work`](../.claude/skills/track-work/SKILL.md) |
 | Leave issues with the label `agent:ready`, and their pull requests, to the Agent Dispatcher | [Issues of the Agent Dispatcher](#issues-of-the-agent-dispatcher) |
+| Write each decision in a file of its own, named after its issue, and keep work that has an issue out of the work log | [Records of changes](#records-of-changes) |
 
 ### Issues of the Agent Dispatcher
 
@@ -25,6 +26,15 @@ The Agent Dispatcher is a program that starts an agent for each issue that the u
 - When the pull request needs a correction, write it as a review comment, and ask the user whether to approve the rework. The Dispatcher starts it when the label is taken off and put on again.
 - Take the issue over only when the user asks for it. Remove the label first, so that the Dispatcher stops.
 - The agent that the Dispatcher started for an issue works on that issue as usual.
+
+### Records of changes
+
+When several changes are open at the same time and each one adds to the end of the same list, every merge makes the others conflict. Two of them also take the same next number. So give each change a place of its own.
+
+- **Decisions:** one file for each, `docs/decisions/D-<number>.md`. The number is that of the issue. Without an issue, or when that number is taken, use the number of the pull request. Several decisions of one issue go into the same file.
+- Do not keep a list of these files in another document. The folder is the list.
+- **Work log:** a project that has one does not add work that has an issue. The issue and its pull request say what was done. Correct the current state and the next step only when they changed.
+- Decisions that a project already has in one document keep their place and their numbers. Only new ones go into the folder.
 
 ## 2. Pull requests
 
