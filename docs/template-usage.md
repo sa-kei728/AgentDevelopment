@@ -18,10 +18,11 @@ This template provides a starting point for agent-driven development in any lang
 | `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | Forms for issues and pull requests, in Japanese with short English descriptions |
 | `.github/dependabot.yml` | Proposes updates once a month |
 | `.github/workflows/inspection.yml`, `.github/inspection.md` | Creates an issue for the monthly inspection, in Japanese |
+| `.github/workflows/docs.yml`, `scripts/check_docs.py` | Check that both languages have the same structure, and that links and named sections exist |
 | `SECURITY.md` | How to report a vulnerability |
 | `docs/` | Documents in English, with the [rules of development and maintenance](rules.md) |
 | `docs/ja/` | Japanese translations, with the same file names |
-| `scripts/` | Installers for the [development tools](tools.md) |
+| `scripts/setup.sh`, `scripts/setup.ps1` | Installers for the [development tools](tools.md) |
 | `.editorconfig`, `.gitattributes`, `.gitignore` | Language-independent defaults |
 
 ## Create a repository
@@ -42,7 +43,8 @@ If you maintain the template, first turn on **Settings > General > Template repo
 - [ ] Check that **Issues** is on in the settings of the repository. If the project does not use issues, delete `.github/ISSUE_TEMPLATE/`, the skill `track-work`, and its rule in `AGENTS.md`.
 - [ ] `AGENTS.md` tells the agent to bring new rules of work back to `sa-kei728/AgentDevelopment`. If your template is another repository, change the name. If you have none, delete the rule.
 - [ ] In `docs/rules.md`, replace `COMMIT` under "Rules from the template" with the newest commit of the template, so that agents can find what is new later. Without a template, delete that section and its rule in `AGENTS.md`.
-- [ ] Read `docs/rules.md`, change it to fit the project, and make the settings of its table on GitHub. Settings do not come with a template. Make the rulesets that [protect `main`](rules.md#protection-of-main) before the first pull request is merged.
+- [ ] Read `docs/rules.md`, change it to fit the project, and make the settings of its table on GitHub. Settings do not come with a template. Make the rulesets that [protect `main`](rules.md#protection-of-main) before the first pull request is merged, and let the one for `main` require the check `Documents`.
+- [ ] Create the labels `agent:chat` and `needs:user` with the commands under [Who works on what](rules.md#who-works-on-what). Do not rely on labels coming with a template.
 - [ ] Add the package managers of the project to `.github/dependabot.yml`.
 - [ ] Try the monthly inspection with `gh workflow run inspection.yml`. If you do not want it, delete `.github/workflows/inspection.yml`, `.github/inspection.md`, and their rules in `AGENTS.md` and `docs/rules.md`.
 - [ ] Add a `LICENSE` file if you need one. The template does not include one.
@@ -89,7 +91,7 @@ The skill [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md
 8. Failure cases of each interface with an answer
 9. Open contradictions
 
-Do not change how an indicator is counted in one project only. The results could no longer be compared. Change the skill in this template first, then copy the file to the other projects.
+Do not change how an indicator is counted in one project only. The results could no longer be compared. Change the skill in this template. Each project then takes the change in by itself, as [Rules from the template](rules.md#rules-from-the-template) says.
 
 [runtime-inspector-for-zephyr](https://github.com/sa-kei728/runtime-inspector-for-zephyr/blob/main/docs/requirements.md) is an example (in Japanese). It also has a script that checks some of the indicators.
 

@@ -18,10 +18,11 @@
 | `.github/ISSUE_TEMPLATE/`、`.github/pull_request_template.md` | issueとプルリクエストのひな形(日本語。英語の短い説明付き) |
 | `.github/dependabot.yml` | 部品の更新を月に1回提案する |
 | `.github/workflows/inspection.yml`、`.github/inspection.md` | 毎月の定期点検のissueを作る(日本語) |
+| `.github/workflows/docs.yml`、`scripts/check_docs.py` | 日英の文書の構成がそろっていること、リンク先と名前を挙げた節があることを検査する |
 | `SECURITY.md` | 脆弱性の報告方法 |
 | `docs/` | 英語の文書。[開発と保守のルール](rules.md)を含む |
 | `docs/ja/` | 日本語訳(英語版と同じファイル名) |
-| `scripts/` | [開発ツール](tools.md)の導入スクリプト |
+| `scripts/setup.sh`、`scripts/setup.ps1` | [開発ツール](tools.md)の導入スクリプト |
 | `.editorconfig`、`.gitattributes`、`.gitignore` | 言語に依存しない既定の設定 |
 
 ## リポジトリを作成する
@@ -42,7 +43,8 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 - [ ] リポジトリの設定で **Issues** が有効か確かめる。issueを使わないプロジェクトでは、`.github/ISSUE_TEMPLATE/`、スキル `track-work`、`AGENTS.md` のルールを削除する。
 - [ ] `AGENTS.md` には、新しい作業のルールを `sa-kei728/AgentDevelopment` にも反映するルールがある。別のリポジトリをテンプレートにしているなら名前を変え、なければこのルールを削除する。
 - [ ] `docs/rules.md` の「Rules from the template」にある `COMMIT` を、テンプレートの最新のコミットに書き換える。後から増えたルールを、エージェントが見つけるために使う。テンプレートがなければ、この節と `AGENTS.md` のルールを削除する。
-- [ ] `docs/rules.md` を読み、プロジェクトに合わせて直し、表のとおりにGitHubを設定する。設定はテンプレートから引き継がれない。[`main` を保護する](rules.md#main-の保護)rulesetは、最初のプルリクエストをマージする前に作る。
+- [ ] `docs/rules.md` を読み、プロジェクトに合わせて直し、表のとおりにGitHubを設定する。設定はテンプレートから引き継がれない。[`main` を保護する](rules.md#main-の保護)rulesetは、最初のプルリクエストをマージする前に作り、`main` のrulesetでは検査 `Documents` を必須にする。
+- [ ] ラベル `agent:chat` と `needs:user` を、[誰が何をしているか](rules.md#誰が何をしているか)のコマンドで作る。ラベルがテンプレートから引き継がれるとは限らない。
 - [ ] 使うパッケージマネージャーを `.github/dependabot.yml` に加える。
 - [ ] `gh workflow run inspection.yml` で定期点検を試す。使わないなら、`.github/workflows/inspection.yml` と `.github/inspection.md`、`AGENTS.md` と `docs/rules.md` のルールを削除する。
 - [ ] 必要なら `LICENSE` を追加する。テンプレートには含まれていない。
@@ -89,7 +91,7 @@ gh api "repos/sa-kei728/AgentDevelopment/commits?sha=main&until=CREATED_AT&per_p
 8. 答えのある、インターフェースごとの異常な場合
 9. 解決していない矛盾
 
-1つのプロジェクトだけで数え方を変えないでください。結果を比べられなくなります。変えるときは、先にこのテンプレートのスキルを直し、ほかのプロジェクトにファイルをコピーします。
+1つのプロジェクトだけで数え方を変えないでください。結果を比べられなくなります。変えるときは、このテンプレートのスキルを直します。各プロジェクトは、[テンプレートのルールを取り込む](rules.md#テンプレートのルールを取り込む)の節のとおりに、変更を自分で取り込みます。
 
 実例は [runtime-inspector-for-zephyr](https://github.com/sa-kei728/runtime-inspector-for-zephyr/blob/main/docs/requirements.md) にあります。指標の一部を検査するスクリプトもあります。
 
