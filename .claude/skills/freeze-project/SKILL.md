@@ -16,7 +16,7 @@ A project that only stops leaves nothing behind for the next one. Follow the ste
   - the monthly inspection: `gh workflow disable inspection.yml`
   - the monthly updates of Dependabot: `open-pull-requests-limit: 0` for each entry in `.github/dependabot.yml`
   - the pull requests of Dependabot that fix a vulnerability: `gh api -X DELETE repos/{owner}/{repo}/automated-security-fixes`
-- Leave the alerts of Dependabot on, so that a known vulnerability in public code is still seen. Tell the user so. For other scheduled workflows, ask the user first.
+- Leave the alerts of Dependabot on, so that a known vulnerability in public code is still seen. Tell the user so. The weekly reminder `user-todo.yml` can stay on: without the label `user:todo` it writes nothing. For other scheduled workflows, ask the user first.
 - Correct `docs/rules.md` and its table of settings, and write into the decision of step 3 how to switch each of them on again.
 - Do not delete or archive anything unless the user asks for it.
 
@@ -60,4 +60,4 @@ Only the user ends a freeze. A similar project starts here too: read the decisio
 1. Take in the rules that the template got in the meantime.
 2. Settle the open points of step 4 with the user, and correct the concept.
 3. Make one whole sample as step 0 of `refine-requirements` says, and let the judge look at it.
-4. Only then review the requirements, sort the open issues, remove the notices of step 2, switch on again what step 1 switched off, and close the issue of the freeze.
+4. Only then review the requirements, sort the open issues, remove the notices of step 2 and the section `Development is frozen` in `AGENTS.md`, switch on again what step 1 switched off, resume the Agent Dispatcher if it was paused, and close the issue of the freeze.
