@@ -12,7 +12,12 @@ A project that only stops leaves nothing behind for the next one. Follow the ste
 - Start nothing new. Finish or close what is half done, and tell the user which open pull requests remain.
 - Pause the Agent Dispatcher for this repository if it runs there.
 - Take the labels `agent:ready`, `agent:chat`, `needs:user`, and `user:todo` off the open issues, so that nothing asks the user for work. Write down which issue had which label. Leave the issues open as a record.
-- List what goes on by itself, such as scheduled workflows and Dependabot, and ask the user what to switch off. Updates that fix a known vulnerability stay possible while others can use the code.
+- Switch off what goes on by itself, so that a frozen project makes no new work. The request to freeze covers these three settings:
+  - the monthly inspection: `gh workflow disable inspection.yml`
+  - the monthly updates of Dependabot: `open-pull-requests-limit: 0` for each entry in `.github/dependabot.yml`
+  - the pull requests of Dependabot that fix a vulnerability: `gh api -X DELETE repos/{owner}/{repo}/automated-security-fixes`
+- Leave the alerts of Dependabot on, so that a known vulnerability in public code is still seen. Tell the user so. For other scheduled workflows, ask the user first.
+- Correct `docs/rules.md` and its table of settings, and write into the decision of step 3 how to switch each of them on again.
 - Do not delete or archive anything unless the user asks for it.
 
 ## 2. Say so in the repository
@@ -55,4 +60,4 @@ Only the user ends a freeze. A similar project starts here too: read the decisio
 1. Take in the rules that the template got in the meantime.
 2. Settle the open points of step 4 with the user, and correct the concept.
 3. Make one whole sample as step 0 of `refine-requirements` says, and let the judge look at it.
-4. Only then review the requirements, sort the open issues, remove the notices of step 2, and close the issue of the freeze.
+4. Only then review the requirements, sort the open issues, remove the notices of step 2, switch on again what step 1 switched off, and close the issue of the freeze.
