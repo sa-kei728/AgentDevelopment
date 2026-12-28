@@ -17,6 +17,7 @@ Agents read [AGENTS.md](../AGENTS.md) every time, so a rule that they must follo
 | Record bugs, features, and later work as issues with a type | [`track-work`](../.claude/skills/track-work/SKILL.md) |
 | Leave issues with the label `agent:ready`, and their pull requests, to the Agent Dispatcher | [Issues of the Agent Dispatcher](#issues-of-the-agent-dispatcher) |
 | Write each decision in a file of its own, named after its issue, and keep work that has an issue out of the work log | [Records of changes](#records-of-changes) |
+| Keep functions simple, give them types, and write each value in one place. Let the CI check it | [Maintenance of the code](#maintenance-of-the-code) |
 
 ### Issues of the Agent Dispatcher
 
@@ -36,6 +37,18 @@ When several changes are open at the same time and each one adds to the end of t
 - Do not keep a list of these files in another document. The folder is the list.
 - **Work log:** a project that has one does not add work that has an issue. The issue and its pull request say what was done. Correct the current state and the next step only when they changed.
 - Decisions that a project already has in one document keep their place and their numbers. Only new ones go into the folder.
+
+### Maintenance of the code
+
+Long functions, missing types, and values that are written twice come in with single changes that each look fine. A rule without a check does not stop them, so let the CI check what a tool can check.
+
+- **Complexity:** a function has a complexity of 10 or less. Use the check of the linter, such as `C901` of Ruff or `complexity` of ESLint. Tools count in different ways, so say in the rule which one decides. Do not cut up a function that reads well from top to bottom only to lower the number: keep it as an exception, with the reason next to it.
+- **Types:** new functions have types for their parameters and for what they return, and a type checker runs in the CI. Say whether the tests are exempt.
+- **Style:** use the formatter and the rules of the language or the framework, and no settings of your own without a reason.
+- **One place for each value:** within one language, write a limit, a default, or a format once. When two languages need it, add a test that fails when only one of them changes.
+- **Editor:** keep the settings and the recommended extensions of the editor in the repository, so that completion and "Go to definition" work after the project is opened. Say what has to be built first.
+
+When a project already has code, do not wait until all of it follows the rules. Put the old problems on a list, such as the bulk suppressions of ESLint, or a count for each file. The check fails when a list would have to grow, and also when it can shrink, so that it stays true. Never add to a list to get a new change to pass. Make an issue for the rest, and do not mix that work into other changes.
 
 ## 2. Pull requests
 
