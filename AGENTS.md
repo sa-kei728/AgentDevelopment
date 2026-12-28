@@ -19,6 +19,8 @@
 ## Working rules
 
 - Keep each change small and limited to the request.
+- Settle the concept before you build: who it is for, what they gain, and who judges the result by looking at what. Show the user one whole result, made by hand from real input, before you build its parts. When the user is not happy with the result as a whole, go back to the concept and do not change details. Step 0 of `.claude/skills/refine-requirements/SKILL.md` says more.
+- When the user wants to freeze or give up the development, and before a frozen project goes on, follow `.claude/skills/freeze-project/SKILL.md`.
 - Before you add or change a requirement, and when you review the requirements, follow `.claude/skills/refine-requirements/SKILL.md`. Keep the nine indicators in `docs/requirements.md` up to date.
 - When all open work waits for something outside the project, such as hardware or an answer, do not only report the wait. Review the requirements and propose what to do next, as step 7 of `.claude/skills/refine-requirements/SKILL.md` says.
 - Record each bug, feature, and piece of work that you leave for later as a GitHub issue with the type `Bug`, `Feature`, or `Task`, as `.claude/skills/track-work/SKILL.md` says.

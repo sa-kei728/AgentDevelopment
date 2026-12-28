@@ -13,7 +13,8 @@
 | `CLAUDE.md` | Claude Code に `AGENTS.md` を読み込ませる |
 | `.claude/settings.json` | [pstack プラグイン](harness.md)の宣言と、そのファイルの読み取り許可 |
 | `.claude/skills/pstack-auto/` | Claude Code が [pstack のスキルを選ぶ](harness.md#使い方)ための指示 |
-| `.claude/skills/refine-requirements/` | [要求を見直す](#要求の見直し)手順と、どのプロジェクトでも共通の9つの指標 |
+| `.claude/skills/freeze-project/` | [開発を凍結し](#開発の凍結)、次に生かす手順 |
+| `.claude/skills/refine-requirements/` | コンセプトを決め、[要求を見直す](#要求の見直し)手順と、どのプロジェクトでも共通の9つの指標 |
 | `.claude/skills/track-work/` | [作業をissueに記録する](#作業をissueに記録する)ルール |
 | `.github/ISSUE_TEMPLATE/`、`.github/pull_request_template.md` | issueとプルリクエストのひな形(日本語。英語の短い説明付き) |
 | `.github/dependabot.yml` | 部品の更新を月に1回提案する |
@@ -40,7 +41,7 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 
 - [ ] `README.md` と `README.ja.md` を記入する。
 - [ ] `AGENTS.md` に、プロジェクトの概要とコマンド、1つの言語だけで書く文書を記入する。
-- [ ] 最初の要求を `docs/requirements.md` に書く。エージェントに、スキル `refine-requirements` に従うよう頼む。要求を書かないプロジェクトでは、このスキルと `AGENTS.md` のルールを削除する。
+- [ ] 何かを作る前に、エージェントとコンセプトを決め、全体の見本を1つ見る。その後で、最初の要求を `docs/requirements.md` に書く。エージェントに、スキル `refine-requirements` に従うよう頼む。要求を書かないプロジェクトでは、このスキルと `AGENTS.md` のルールを削除する。
 - [ ] リポジトリの設定で **Issues** が有効か確かめる。issueを使わないプロジェクトでは、`.github/ISSUE_TEMPLATE/`、スキル `track-work`、`AGENTS.md` のルールを削除する。
 - [ ] `AGENTS.md` には、新しい作業のルールを `sa-kei728/AgentDevelopment` にも反映するルールがある。別のリポジトリをテンプレートにしているなら名前を変え、なければこのルールを削除する。
 - [ ] `docs/rules.md` の「Rules from the template」にある `COMMIT` を、テンプレートの最新のコミットに書き換える。後から増えたルールを、エージェントが見つけるために使う。テンプレートがなければ、この節と `AGENTS.md` のルールを削除する。
@@ -81,6 +82,8 @@ gh api "repos/sa-kei728/AgentDevelopment/commits?sha=main&until=CREATED_AT&per_p
 
 ## 要求の見直し
 
+最初の要求を書く前に、エージェントは、コンセプトの7つの点を利用者と決めます。使う人と受け取る人、価値、良い例と悪い例、分野の知識、素材、判断する人、いちばん大きなリスクです。次に、本物の入力から手で作った全体の見本を1つ見せます。下の指標は、この代わりになりません。コンセプトが誤っていても、すべて満点になることがあります。
+
 スキル [`refine-requirements`](../../.claude/skills/refine-requirements/SKILL.md) は、要求の書き方、漏れと矛盾の探し方、次の9つの指標の数え方をエージェントに指示します。
 
 1. 理由がある要求
@@ -98,6 +101,10 @@ gh api "repos/sa-kei728/AgentDevelopment/commits?sha=main&until=CREATED_AT&per_p
 実例は [runtime-inspector-for-zephyr](https://github.com/sa-kei728/runtime-inspector-for-zephyr/blob/main/docs/requirements.md) にあります。指標の一部を検査するスクリプトもあります。
 
 残りの作業がすべて、配送のようなプロジェクトの外の都合を待っているとき、エージェントは要求も見直し、待つ間に作れるものを提案します。選ぶのは利用者で、選ぶ前には何も作りません。
+
+## 開発の凍結
+
+プロジェクトを止めるとき、エージェントはスキル [`freeze-project`](../../.claude/skills/freeze-project/SKILL.md) に従います。作業を止め、リポジトリにそう書き、経過を振り返ります。続けて、そのプロジェクトや似たプロジェクトを始める前に、はっきりさせることを書き、どのプロジェクトにも役立つことをこのテンプレートに届けます。凍結を終えるのは、利用者だけです。
 
 ## 作業をissueに記録する
 
