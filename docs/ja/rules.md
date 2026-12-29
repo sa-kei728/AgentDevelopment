@@ -94,13 +94,7 @@ is:open user:OWNER label:"user:todo"
 is:open user:OWNER label:"agent:chat","agent:ready"
 ```
 
-ラベルは、リポジトリごとに1回作ります。
-
-```sh
-gh label create "agent:chat" --color 1D76DB --description "An agent in a chat session works on it"
-gh label create "needs:user" --color D93F0B --description "Waits for an answer of the user"
-gh label create "user:todo" --color FBCA04 --description "Only the user can do it, and it can wait"
-```
+新しいリポジトリの `agent:chat`、`needs:user`、`user:todo` は、[GitHubの設定](#8-githubの設定)のスクリプトが作ります。
 
 毎週金曜の18時23分ごろに、GitHub Actionsが、`user:todo` の付いた開いているissueを、issue「人の作業の一覧」にコメントします。それぞれに、`人の作業:` のコメントの最初の行を添えます。1件もなければ書きません。リポジトリの所有者がこのissueの担当になるので、GitHubから通知が届きます。GitHubのアプリがあれば、スマートフォンにも届きます。所有者が組織のときは、`.github/workflows/user-todo.yml` に人の名前を書きます。この定期実行も、[定期点検](#7-定期点検)と同じように止まることがあります。
 
@@ -201,14 +195,7 @@ OSSには、エージェントが書いた報告や変更が多く届き、保�
 - チェックは、プルリクエストだけで動かし、マージの後に `main` で繰り返さなくてもかまいません。その場合は、マージした後と同じ状態を検査しておくために、ブランチが最新の `main` を含んでからマージします。rulesetで必須にするか、マージのたびに確かめます。`gh api "repos/{owner}/{repo}/compare/main...<ブランチ>" --jq .behind_by` が `0` を出す必要があります。`0` でなければ、`gh pr update-branch <番号>` で取り込み、チェックを待ちます。
 - 文書だけの変更での画面のテストのように、時間のかかるチェックが何も見つけられない変更では、ジョブの中の手順を省き、ジョブは成功させます。パスの条件でワークフローごと省くと、GitHubが必須のチェックをいつまでも待ちます。並べるのは、チェックに要るファイルではなく、無視してよいファイルです。書き忘れたファイルがあっても、チェックが動くだけで済みます。
 
-変えた後と[定期点検](#7-定期点検)のときに、次のコマンドの結果を表と比べます。
-
-```sh
-gh api 'repos/{owner}/{repo}/rulesets' --jq '.[].id' | while read -r id; do
-  gh api "repos/{owner}/{repo}/rulesets/$id" --jq '{name, enforcement, target, exempt: [.bypass_actors[]?.actor_type],
-    rules: [.rules[].type], checks: [.rules[].parameters.required_status_checks[]?.context]}'
-done
-```
+変えた後と[定期点検](#7-定期点検)で、rulesetをファイルと比べます。コマンドは `python3 scripts/setup_github.py --check` です。
 
 ## 3. 公開してはいけないもの
 
@@ -266,7 +253,7 @@ gh workflow run inspection.yml
 
 ## 8. GitHubの設定
 
-設定はファイルに残らないので、この表に記録します。変えたら、この表も直します。
+これらの設定は、テンプレートから引き継がれません。値は [`.github/repository-settings.json`](../../.github/repository-settings.json) と [`.github/rulesets/`](../../.github/rulesets/) にあり、この表は理由を示します。GitHubの設定を変えたら、同じ変更でファイルと表も直します。
 
 | 設定 | 値 | 理由 |
 |---|---|---|
@@ -279,8 +266,20 @@ gh workflow run inspection.yml
 | 脆弱性の非公開の報告 | 有効 | [サポート](#5-サポート)を参照 |
 | GitHub Actionsの既定の権限 | 読み取りだけ | ワークフローを乗っ取られたときの影響を小さくする |
 | Wiki | 使わない | 次の節を参照 |
+| ラベル `agent:chat`、`needs:user`、`user:todo` | 作る | [誰が何をしているか](#誰が何をしているか)を参照 |
 
-公開リポジトリや有料プランでしか使えないものもあります。使わないものは、そう書いておきます。
+新しいリポジトリで、スクリプトを1回実行します。管理者としてログインしたGitHub CLIと、Python 3.9以降が必要です。Windowsで `python3` がなければ、`python` と書きます。
+
+```sh
+python3 scripts/setup_github.py          # 変わるものを見せ、確認してから設定する
+python3 scripts/setup_github.py --check  # 比べるだけで、何も変えない
+```
+
+- 変更を1つずつ見せてから確認し、終わると今の状態を出します。もう一度実行しても、合っているものは変えません。
+- 表にある設定のオンとオフを切り替えます。ラベルとrulesetは、ないものだけを作ります。既にあるものは変えず、違うところを伝えます。そのときは、GitHubかファイルを直します。
+- 公開リポジトリや有料プランでしか使えない設定もあります。スクリプトは `[not here]` と出して、先へ進みます。使わないものは、そう書いておきます。公開に変えたら、もう一度実行します。
+- エージェントは、`--check` をいつでも使えます。`--check` なしの実行は、利用者が了承したときだけ、`--yes` を付けて行います。
+- rulesetは、手でも取り込めます。**Settings** > **Rules** > **Rulesets** > **New ruleset** > **Import a ruleset** で、`.github/rulesets/` のファイルを選びます。
 
 ## 9. ルールの変え方
 

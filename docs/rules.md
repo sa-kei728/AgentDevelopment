@@ -94,13 +94,7 @@ is:open user:OWNER label:"user:todo"
 is:open user:OWNER label:"agent:chat","agent:ready"
 ```
 
-Create the labels once in each repository:
-
-```sh
-gh label create "agent:chat" --color 1D76DB --description "An agent in a chat session works on it"
-gh label create "needs:user" --color D93F0B --description "Waits for an answer of the user"
-gh label create "user:todo" --color FBCA04 --description "Only the user can do it, and it can wait"
-```
+The script for the [settings on GitHub](#8-settings-on-github) creates `agent:chat`, `needs:user`, and `user:todo` in a new repository.
 
 Every Friday at about 18:23 in Japan, GitHub Actions writes the open issues with `user:todo` into a comment of the issue `人の作業の一覧`, with the first line of each `人の作業:` comment. It writes nothing when there are none. The owner of the repository is assigned to that issue, so GitHub notifies them, also on a phone with the GitHub app. If an organization owns the repository, put the name of a person into `.github/workflows/user-todo.yml`. The schedule can stop like that of the [monthly inspection](#7-monthly-inspection).
 
@@ -196,19 +190,12 @@ The rulesets in the table of [settings](#8-settings-on-github) make GitHub enfor
 - Make the rulesets when the repository is new, before its first pull request is merged. Require a check of the CI as soon as there is one.
 - A ruleset knows a check only by its name. When a pull request renames or removes a required check, GitHub waits for the old name forever. Let the new check pass there first, then change the ruleset, and then merge. A check that is added is not required until you add it to the ruleset.
 - Never switch off or loosen a ruleset, and never add an exemption, to get a change merged. Repair what fails instead.
-- An agent changes a ruleset only when the user agreed to it in the conversation. Correct the table at the same time.
+- An agent changes a ruleset only when the user agreed to it in the conversation. Correct its file and the table at the same time.
 - Where the plan has no rulesets, such as for a private repository on the free plan, write that next to the table.
 - The checks may run only on pull requests, and not again on `main` after the merge. Then a branch must contain the newest `main` before it is merged, so that the checks have seen what `main` becomes. Let the ruleset require it, or look before each merge: `gh api "repos/{owner}/{repo}/compare/main...<branch>" --jq .behind_by` must print `0`. If it does not, run `gh pr update-branch <number>`, and wait for the checks.
 - When a slow check cannot find anything in a change, such as a test of the screens in a change of documents, leave out the steps of the job, and let the job pass. Do not leave out the whole workflow with a path filter: GitHub then waits for the required check forever. List the files that the check may ignore, and not the ones that it needs, so that a forgotten file runs the check.
 
-Compare the rulesets with the table after each change, and in the [monthly inspection](#7-monthly-inspection):
-
-```sh
-gh api 'repos/{owner}/{repo}/rulesets' --jq '.[].id' | while read -r id; do
-  gh api "repos/{owner}/{repo}/rulesets/$id" --jq '{name, enforcement, target, exempt: [.bypass_actors[]?.actor_type],
-    rules: [.rules[].type], checks: [.rules[].parameters.required_status_checks[]?.context]}'
-done
-```
+Compare the rulesets with their files after each change, and in the [monthly inspection](#7-monthly-inspection), with `python3 scripts/setup_github.py --check`.
 
 ## 3. What must not become public
 
@@ -266,7 +253,7 @@ gh workflow run inspection.yml
 
 ## 8. Settings on GitHub
 
-No file holds these settings, so this table does. Update it when you change one.
+A template does not copy these settings. [`.github/repository-settings.json`](../.github/repository-settings.json) and [`.github/rulesets/`](../.github/rulesets/) hold the values, and this table says why. When you change a setting on GitHub, correct its file and the table in the same change.
 
 | Setting | Value | Reason |
 |---|---|---|
@@ -279,8 +266,20 @@ No file holds these settings, so this table does. Update it when you change one.
 | Private vulnerability reporting | On | See [Support](#5-support) |
 | Default permission of GitHub Actions | Read only | Less damage if a workflow is taken over |
 | Wiki | Not used | See below |
+| Labels `agent:chat`, `needs:user`, `user:todo` | Exist | See [Who works on what](#who-works-on-what) |
 
-Some of them need a public repository or a paid plan. Write down which ones the project does without.
+Run the script once in a new repository. It needs GitHub CLI, signed in as an administrator, and Python 3.9 or newer. On Windows, write `python` if there is no `python3`.
+
+```sh
+python3 scripts/setup_github.py          # show what would change, ask, and then do it
+python3 scripts/setup_github.py --check  # only compare, and change nothing
+```
+
+- It shows each change before it asks, and afterwards how everything is now. A second run changes nothing that is already right.
+- It turns the switches of the table on or off. It creates missing labels and rulesets, but never changes those that exist: it says what differs. Then correct GitHub, or the file.
+- Some settings need a public repository or a paid plan. The script marks them with `[not here]` and goes on. Write down which ones the project does without. When the repository becomes public, run the script again.
+- An agent may use `--check` at any time. It runs the script without it only when the user agreed, and then with `--yes`.
+- A ruleset can also be imported by hand: **Settings** > **Rules** > **Rulesets** > **New ruleset** > **Import a ruleset**, with a file from `.github/rulesets/`.
 
 ## 9. Change a rule
 

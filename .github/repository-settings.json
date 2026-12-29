@@ -1,0 +1,18 @@
+{
+  "settings": {
+    "allow_auto_merge": true,
+    "delete_branch_on_merge": true,
+    "has_wiki": false,
+    "dependabot_alerts": true,
+    "dependabot_security_updates": true,
+    "secret_scanning": true,
+    "secret_scanning_push_protection": true,
+    "private_vulnerability_reporting": true,
+    "default_workflow_permissions": "read"
+  },
+  "labels": [
+    { "name": "agent:chat", "color": "1D76DB", "description": "An agent in a chat session works on it" },
+    { "name": "needs:user", "color": "D93F0B", "description": "Waits for an answer of the user" },
+    { "name": "user:todo", "color": "FBCA04", "description": "Only the user can do it, and it can wait" }
+  ]
+}

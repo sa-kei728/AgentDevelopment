@@ -26,6 +26,7 @@
 | `docs/` | 英語の文書。[開発と保守のルール](rules.md)を含む |
 | `docs/ja/` | 日本語訳(英語版と同じサブフォルダーとファイル名) |
 | `scripts/setup.sh`、`scripts/setup.ps1` | [開発ツール](tools.md)の導入スクリプト |
+| `scripts/setup_github.py`、`.github/repository-settings.json`、`.github/rulesets/` | テンプレートから引き継がれない[GitHubの設定](rules.md#8-githubの設定)を入れる |
 | `.editorconfig`、`.gitattributes`、`.gitignore` | 言語に依存しない既定の設定 |
 
 ## リポジトリを作成する
@@ -46,8 +47,8 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 - [ ] リポジトリの設定で **Issues** が有効か確かめる。issueを使わないプロジェクトでは、`.github/ISSUE_TEMPLATE/`、スキル `track-work` を削除し、`AGENTS.md` のスキルについてのルールからも外す。
 - [ ] `AGENTS.md` には、新しい作業のルールを `sa-kei728/AgentDevelopment` にも反映するルールがある。別のリポジトリをテンプレートにしているなら名前を変え、なければこのルールを削除する。
 - [ ] `docs/rules.md` の「Rules from the template」にある `COMMIT` を、テンプレートの最新のコミットに書き換える。後から増えたルールを、エージェントが見つけるために使う。テンプレートがなければ、この節と `AGENTS.md` のルールを削除する。
-- [ ] `docs/rules.md` を読み、プロジェクトに合わせて直し、表のとおりにGitHubを設定する。設定はテンプレートから引き継がれない。[`main` を保護する](rules.md#main-の保護)rulesetは、最初のプルリクエストをマージする前に作り、`main` のrulesetでは検査 `Documents` を必須にする。
-- [ ] ラベル `agent:chat`、`needs:user`、`user:todo` を、[誰が何をしているか](rules.md#誰が何をしているか)のコマンドで作る。ラベルがテンプレートから引き継がれるとは限らない。
+- [ ] `docs/rules.md` を読み、プロジェクトに合わせて直す。
+- [ ] `.github/repository-settings.json` と `.github/rulesets/` を見て、`python3 scripts/setup_github.py` を1回実行する。テンプレートから引き継がれない[GitHubの設定](rules.md#8-githubの設定)、[`main` を保護する](rules.md#main-の保護)ruleset、ラベルが入る。最初のプルリクエストをマージする前に行う。`main` のrulesetは、検査 `Documents` を必須にする。`.github/workflows/docs.yml` を削除するなら、先に `.github/rulesets/main.json` からこの検査を外す。
 - [ ] 使うパッケージマネージャーを `.github/dependabot.yml` に加える。
 - [ ] `gh workflow run inspection.yml` で定期点検を試す。使わないなら、`.github/workflows/inspection.yml` と `.github/inspection.md`、`AGENTS.md` と `docs/rules.md` のルールを削除する。
 - [ ] 週に1回の知らせの曜日と時刻を、`.github/workflows/user-todo.yml` で確かめる。使わないなら、このファイルと、`docs/rules.md` の説明の段落を削除する。
@@ -80,6 +81,12 @@ gh api graphql --paginate -f query='query($endCursor: String) { viewer { reposit
 
 ```sh
 gh api "repos/sa-kei728/AgentDevelopment/commits?sha=main&until=CREATED_AT&per_page=1" --jq '.[0].sha'
+```
+
+[設定](rules.md#8-githubの設定)のスクリプトができる前に作ったプロジェクトには、テンプレートのクローンから設定を入れられます。先に比べます。
+
+```sh
+python3 scripts/setup_github.py --repo OWNER/NAME --check
 ```
 
 ## 要求の見直し

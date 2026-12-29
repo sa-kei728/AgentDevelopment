@@ -20,5 +20,5 @@
 
 ### ルールと設定
 
-- [ ] GitHubの設定が、`docs/rules.md`の表と同じである
+- [ ] GitHubの設定が、`docs/rules.md`の表とファイルのとおりである(`python3 scripts/setup_github.py --check`)
 - [ ] この1か月に守れなかったルールや、要らなくなったルールがないかを見直した
