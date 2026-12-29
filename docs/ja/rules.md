@@ -285,7 +285,7 @@ gh workflow run inspection.yml
 | Wiki | 使わない | 次の節を参照 |
 | ラベル `agent:chat`、`needs:user`、`user:todo` | 作る | [誰が何をしているか](#誰が何をしているか)を参照 |
 
-新しいリポジトリで、スクリプトを1回実行します。管理者としてログインしたGitHub CLIと、Python 3.9以降が必要です。Windowsで `python3` がなければ、`python` と書きます。
+新しいリポジトリで、スクリプトを1回実行します。管理者としてログインしたGitHub CLIと、Python 3.9以降が必要です。Windowsでは、`python3` の代わりに `py` と書きます。`py` が見つからなければ、`winget install --id Python.Python.3.13 --exact --source winget` でPythonを入れ、ターミナルを開き直します。`python` で「Python」とだけ出るのは、Windowsの仮のコマンドで、Pythonは入っていません。
 
 ```sh
 python3 scripts/setup_github.py          # 変わるものを見せ、確認してから設定する
