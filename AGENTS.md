@@ -47,6 +47,7 @@ A link leads to the details in `docs/rules.md`, which lists every rule. Read the
 ### While you work
 
 - Keep the state of the work in one comment `作業の記録:` of the issue, and not in the chat: what is done, what you found out and decided, the results of the checks, and what comes next. Update it after each step, and read it again instead of keeping it in the context. An agent that the Dispatcher started writes this, and what it decided, into its report instead: [Record of the work](docs/rules.md#record-of-the-work).
+- Start each comment that you write on an issue or a pull request with the line `<!-- agent -->`, unless it starts with `作業の記録:` or `人の作業:`. A comment of the account of the user without a mark counts as one of the user, but never as the agreement to a release, publishing, a setting, spending, or what cannot be undone: [Comments of the user](docs/rules.md#comments-of-the-user).
 - Keep each change small and limited to the request.
 - Settle the concept before you build, and show the user one whole result, made by hand from real input, before you build its parts. That the user lets you go on does not mean that they agreed to the direction. Step 0 of the skill `refine-requirements` says more.
 - Follow the skills in `.claude/skills/`: `track-work` for each bug, feature, and piece of work that you leave for later; `refine-requirements` before you add or change a requirement, and when all open work waits for something outside the project; `freeze-project` when the user wants to freeze or give up the development, and before a frozen project goes on.

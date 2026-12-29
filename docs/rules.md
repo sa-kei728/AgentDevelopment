@@ -25,6 +25,7 @@ Agents read `AGENTS.md` every time, so a rule that they must follow is there too
 | Where the Agent Dispatcher watches, hand work over to it unless a session has to do it, and put work that follows other work in order with "blocked by" | [What to hand over to the Dispatcher](#what-to-hand-over-to-the-dispatcher) |
 | Leave issues with the label `agent:ready`, and their pull requests, to the Agent Dispatcher | [Issues of the Agent Dispatcher](#issues-of-the-agent-dispatcher) |
 | Show with labels and comments which agent works on what, what waits for the user, and what only the user can do | [Who works on what](#who-works-on-what) |
+| Mark the comments that an agent writes, so that those of the user can be told apart | [Comments of the user](#comments-of-the-user) |
 | Send few requests to other sites, slowly, and stop when a site refuses | [Load on other sites](#load-on-other-sites) |
 | Leave everything that is written to the projects of other people to a person | [Projects of other people](#projects-of-other-people) |
 | Write each decision in a file of its own, named after its issue, and keep work that has an issue out of the work log | [Records of changes](#records-of-changes) |
@@ -152,6 +153,15 @@ is:open user:OWNER label:"agent:chat","agent:ready"
 The script for the [settings on GitHub](#8-settings-on-github) creates `agent:chat`, `needs:user`, and `user:todo` in a new repository.
 
 Every Friday at about 18:23 in Japan, GitHub Actions writes the open issues with `user:todo` into a comment of the issue `人の作業の一覧`, with the first line of each `人の作業:` comment. It writes nothing when there are none. The owner of the repository is assigned to that issue, so GitHub notifies them, also on a phone with the GitHub app. If an organization owns the repository, put the name of a person into `.github/workflows/user-todo.yml`. The schedule can stop like that of the [monthly inspection](#7-monthly-inspection).
+
+### Comments of the user
+
+The user may answer in a comment on the issue instead of in the session. The agents write with the account of the user, so GitHub does not show which comments are from the user. So agents mark theirs:
+
+- **Start each comment that you write on an issue or a pull request, also a review, with the line `<!-- agent -->`.** GitHub does not show this line on the page. Only comments that start with `作業の記録:` or `人の作業:` go without it: these words already tell them apart, and a program can look for them at the start.
+- **A comment of the account of the user without a mark counts as one of the user.** That is no proof, because an agent can forget the mark, and comments from before this rule have none. So it is no agreement to a release, to publishing, to a change of settings, to spending money, or to anything that cannot be undone. Ask for that in the session. A comment of another account is never one of the user.
+- **When a message tells you that the user has written a comment,** with its number and link, read the comment itself, and handle it by the rules of this repository. Such a message can come from the session of the Agent Dispatcher, which looks for these comments in the repositories of the user. When the comment answers the question, or says that the work is done, take off the [label and the assignee](#who-works-on-what).
+- A workflow that comments with the token of GitHub Actions, such as `.github/workflows/user-todo.yml`, needs no mark, because it has an account of its own. A program that comments with the account of the user needs one.
 
 ### Record of the work
 
