@@ -26,6 +26,7 @@ Agents read `AGENTS.md` every time, so a rule that they must follow is there too
 | Leave issues with the label `agent:ready`, and their pull requests, to the Agent Dispatcher | [Issues of the Agent Dispatcher](#issues-of-the-agent-dispatcher) |
 | Show with labels and comments which agent works on what, what waits for the user, and what only the user can do | [Who works on what](#who-works-on-what) |
 | Mark the comments that an agent writes, so that those of the user can be told apart | [Comments of the user](#comments-of-the-user) |
+| Keep the settings of cloud services as code, without secrets, so that they can be built again | [Cloud settings as code](#cloud-settings-as-code) |
 | Send few requests to other sites, slowly, and stop when a site refuses | [Load on other sites](#load-on-other-sites) |
 | Leave everything that is written to the projects of other people to a person | [Projects of other people](#projects-of-other-people) |
 | Write each decision in a file of its own, named after its issue, and keep work that has an issue out of the work log | [Records of changes](#records-of-changes) |
@@ -42,7 +43,7 @@ The user wants the work to go on while they do not look. Each question and each 
 | Agreement on the requirements | What to build, for whom, and what is valuable. A change of what a requirement, an accepted decision, or a rule of work means. Show a whole result for a new direction |
 | Work that needs a person | A check with real hardware, a purchase, a login, and other things that no agent can do |
 | Checks before a release | The part of the [checklist](#4-releases) that a person does, and the agreement to tag and to publish |
-| The first time of something that you cannot decide alone | No rule and no earlier answer covers it, and a wrong guess is expensive or cannot be undone. Examples: settings on GitHub, administrator rights, installing something, spending money, writing anything but an issue to another repository of the user, and an update of a dependency |
+| The first time of something that you cannot decide alone | No rule and no earlier answer covers it, and a wrong guess is expensive or cannot be undone. Examples: settings on GitHub or of a cloud service, administrator rights, installing something, spending money, writing anything but an issue to another repository of the user, and an update of a dependency |
 
 Go on without asking with everything else. Take the option that you recommend, and write what you decided and why into the issue, so that the user can undo it. This includes the next step, `agent:ready` and merges under the conditions below, and other work while the CI or a Worker runs. When you are not sure whether to ask, go on if the result can be undone, and ask if it cannot. Where this document or a skill tells you to ask, still ask.
 
@@ -206,6 +207,20 @@ An interface is what a program or a person outside the repository relies on, and
 - **Incompatible changes:** follow the rule for [versions](#4-releases), and say in the release notes what the user has to do. Raise the number of the format or the protocol when it has one.
 
 When a project already has interfaces, list in this section where each one is described now, and make an issue for bringing them together. Until then, that list says what to change.
+
+### Cloud settings as code
+
+What runs in the cloud must be possible to build again from the repository. A setting that somebody made by hand in a dashboard has no history and no review, and nobody can build it again after a mistake or in another account. This section is about every cloud service that the project uses. A project without one needs nothing from it. The settings on GitHub have [a table](#8-settings-on-github) of their own.
+
+- **Code first:** write a cloud setting into a file in the repository that a program can apply, and change the setting from that file. After a change by hand, bring the file in line in the next change.
+- **What cannot be code:** when the tool has no way to describe a setting, write its value, the steps to make it, and the reason into a table in this section, or into a document that the table links to.
+- **What must stay out:** passwords, tokens, keys, mail addresses, and values that show whose account it is, such as its ID. Write only the name of the variable, what it is for, and where to enter the value. This also holds for files that a tool makes, such as the state and the plan of Terraform. They can hold such values in plain text, so keep them out of git and out of logs.
+- **Before you apply:** show the user what will change, and wait for the agreement. Reading the settings and comparing them needs no question. For a merge that publishes, the rule [above](#what-to-ask-the-user) holds.
+- **Data is not a setting:** code can build an empty database again, but not what was in it. Write down separately how to get the data back. Before a change that deletes or replaces a database, make a backup, and then ask the user about just that.
+- **Check:** compare the files and the table with the real settings after each change, and in the [monthly inspection](#7-monthly-inspection). When they differ, make an issue, without the values that must stay out.
+- **Before you choose a service or a tool:** find out whether its settings can be code. If not, say so when you propose it.
+
+When a project already has cloud settings, list in this section where each one is described now, and make an issue for those that are not code yet.
 
 ### Load on other sites
 
