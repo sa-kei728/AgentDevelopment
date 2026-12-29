@@ -20,6 +20,7 @@ Agents read `AGENTS.md` every time, so a rule that they must follow is there too
 | Record bugs, features, and later work as issues with a type | [`track-work`](../.claude/skills/track-work/SKILL.md) |
 | Leave issues with the label `agent:ready`, and their pull requests, to the Agent Dispatcher | [Issues of the Agent Dispatcher](#issues-of-the-agent-dispatcher) |
 | Show with labels and comments which agent works on what, what waits for the user, and what only the user can do | [Who works on what](#who-works-on-what) |
+| Send few requests to other sites, slowly, and stop when a site refuses | [Load on other sites](#load-on-other-sites) |
 | Write each decision in a file of its own, named after its issue, and keep work that has an issue out of the work log | [Records of changes](#records-of-changes) |
 | Keep functions simple, give them types, and write each value in one place. Let the CI check it | [Maintenance of the code](#maintenance-of-the-code) |
 | Describe the commands, APIs, and file formats that others use in one place, and change it together with the code | [Specifications of interfaces](#specifications-of-interfaces) |
@@ -127,6 +128,20 @@ An interface is what a program or a person outside the repository relies on, and
 - **Incompatible changes:** follow the rule for [versions](#4-releases), and say in the release notes what the user has to do. Raise the number of the format or the protocol when it has one.
 
 When a project already has interfaces, list in this section where each one is described now, and make an issue for bringing them together. Until then, that list says what to change.
+
+### Load on other sites
+
+A site that gets too many requests may shut us out, and it is run for people who read it. These rules hold for every request to a site that is not ours: from the code of the project, from a script that runs once, from a command such as `curl`, and from an agent that looks something up.
+
+A service that is made for programs, such as the API of GitHub or a registry of packages, is the exception: use it as its documentation says, instead of the first four rules below. An answer of 403 there often means only that a permission is missing.
+
+- **Ask first.** Before the first request for a page, read `robots.txt` and the terms of the site. Do not get anything from a site that forbids it.
+- **Slowly.** Send one request at a time to a site, and wait at least 5 seconds after each. Wait longer when `robots.txt` or the documentation of the site asks for it. When the site names a limit, use at most two thirds of it.
+- **Few.** Get only what is needed, and nothing twice: keep what you got, and work from that copy. A script has a highest number of requests for one run. A schedule runs at most once a day, unless the documentation of the site allows more.
+- **Stop when the site refuses.** After an answer of 429 or 403, send that site nothing more in this run, and wait at least until the next day or as long as the site says. Do not try with another tool, address, or name of the program.
+- **Not in tests.** Tests use small samples and never connect to a site.
+
+When the project has code that gets data from other sites, keep the pause and the stop in one place of the code, and name that place here. A script outside of it has to keep the same rules by itself.
 
 ## 2. Pull requests
 
