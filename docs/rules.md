@@ -133,8 +133,10 @@ When a project already has interfaces, list in this section where each one is de
 
 A site that gets too many requests may shut us out, and it is run for people who read it. These rules hold for every request to a site that is not ours: from the code of the project, from a script that runs once, from a command such as `curl`, and from an agent that looks something up.
 
+A service that is made for programs, such as the API of GitHub or a registry of packages, is the exception: use it as its documentation says, instead of the first four rules below. An answer of 403 there often means only that a permission is missing.
+
 - **Ask first.** Before the first request for a page, read `robots.txt` and the terms of the site. Do not get anything from a site that forbids it.
-- **Slowly.** Send one request at a time to a site, and wait at least 5 seconds after each. Wait longer when `robots.txt` or the documentation of the site asks for it. When the site names a limit, use at most two thirds of it. A service that is made for programs, such as the API of GitHub or a registry of packages, may be used as its documentation says.
+- **Slowly.** Send one request at a time to a site, and wait at least 5 seconds after each. Wait longer when `robots.txt` or the documentation of the site asks for it. When the site names a limit, use at most two thirds of it.
 - **Few.** Get only what is needed, and nothing twice: keep what you got, and work from that copy. A script has a highest number of requests for one run. A schedule runs at most once a day, unless the documentation of the site allows more.
 - **Stop when the site refuses.** After an answer of 429 or 403, send that site nothing more in this run, and wait at least until the next day or as long as the site says. Do not try with another tool, address, or name of the program.
 - **Not in tests.** Tests use small samples and never connect to a site.
