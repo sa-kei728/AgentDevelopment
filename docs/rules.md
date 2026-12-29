@@ -39,7 +39,7 @@ The user wants the work to go on while they do not look. Each question and each 
 | Checks before a release | The part of the [checklist](#4-releases) that a person does, and the agreement to tag and to publish |
 | The first time of something that you cannot decide alone | No rule and no earlier answer covers it, and a wrong guess is expensive or cannot be undone. Examples: settings on GitHub, administrator rights, installing something, spending money, writing to another repository of the user, and an update of a dependency |
 
-Go on without asking with everything else. Take the option that you recommend, and write what you decided and why into the issue, so that the user can undo it. This includes the next step, `agent:ready` and merges under the conditions below, and other work while the CI or a Worker runs. When you are not sure whether to ask, go on if the result can be undone, and ask if it cannot.
+Go on without asking with everything else. Take the option that you recommend, and write what you decided and why into the issue, so that the user can undo it. This includes the next step, `agent:ready` and merges under the conditions below, and other work while the CI or a Worker runs. When you are not sure whether to ask, go on if the result can be undone, and ask if it cannot. Where this document or a skill tells you to ask, still ask.
 
 - **How to ask:** collect the questions, and ask them at one time, when nothing else can go on or when the answer is needed. Give your recommendation, and what happens without an answer. For the fourth kind, ask in such a way that the answer can become a rule: name the case and its limits, and ask whether you may do it from now on.
 - **The answer becomes a rule:** write the answer to a question of the fourth kind into this list, with its limits, as [Change a rule](#9-change-a-rule) says. Do not ask the same thing twice. The rule covers only what the user was asked. Spending money, administrator rights, weaker protection, and what cannot be undone need a question each time, unless a rule here says in so many words that they do not.
@@ -82,7 +82,7 @@ Several agents can work in one repository at the same time, and on GitHub all of
 - With `user:todo`, write a comment that starts with `人の作業:`. Say in its first line what to do first, and when it becomes possible. When that changes, write a new comment. Agents leave these issues alone, and they never get `agent:ready`.
 - When you merge a pull request, write a comment in it: which session merged it, and what the user agreed to, or that no question was needed. Do not copy the conversation.
 - The repository can be public. In these comments, do not write personal data, or names of private projects, also when they are part of the name of the session.
-- A label can stay behind when a session ends. When nothing has happened for 24 hours, say so in a comment and take the issue over. Keep the branch of the other session.
+- A label can stay behind when a session ends. When nothing has happened for 24 hours on the issue, its branch, and its pull request, and as far as you can see the session no longer runs, say so in a comment and take the issue over. Do not take it over while it has `needs:user`: the session waits for the user, and may have changes that it has not pushed. Keep the branch of the other session.
 - The agent that the Dispatcher started for an issue does not need these labels.
 
 The user sees everything that is in progress or waits for an answer, in all repositories, with these searches on [GitHub](https://github.com/issues). Replace `OWNER`:
@@ -229,7 +229,7 @@ Never write passwords, keys, personal data, or internal addresses into a commit 
   ```
 
 - Add what is new in this version. The agent does what it can do, and ticks an item only when it is checked, with the result.
-- The part for the user has steps that they can follow without looking anything up, and says what should happen. When only that part is left, put `needs:user` on the issue, and ask once for all of it.
+- The part for the user has steps that they can follow without looking anything up, and says what should happen. When only that part is left, put `needs:user` on the issue, and ask once for all checks and for the agreement to tag. Ask for the agreement to publish after the tag, when the checks of the tagged version have passed.
 - When a release shows that something was missing, add it to the list.
 
 ## 5. Support
