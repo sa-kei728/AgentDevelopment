@@ -274,6 +274,7 @@ A template does not copy these settings. [`.github/repository-settings.json`](..
 
 | Setting | Value | Reason |
 |---|---|---|
+| Visibility | Public | Chosen when the repository is created, so it is not in the files. See [Public or private](#public-or-private) |
 | Ruleset for `main` | Pull request and checks required, no force push. Administrators are exempt: they can force push, push directly, and merge without the checks | No untested change by mistake, while an administrator can still repair the history |
 | Ruleset for the deletion of `main` | Nobody can delete it, administrators included | The history stays |
 | Ruleset for tags `v*` | No change, no deletion | See [Releases](#4-releases) |
@@ -297,6 +298,14 @@ python3 scripts/setup_github.py --check  # only compare, and change nothing
 - Some settings need a public repository or a paid plan. The script marks them with `[not here]` and goes on. Write down which ones the project does without. When the repository becomes public, run the script again.
 - An agent may use `--check` at any time. It runs the script without it only when the user agreed, and then with `--yes`.
 - A ruleset can also be imported by hand: **Settings** > **Rules** > **Rulesets** > **New ruleset** > **Import a ruleset**, with a file from `.github/rulesets/`.
+
+### Public or private
+
+- **Make a new repository public.**
+- **Change it to private when it turns out that a license requires it,** such as the license of a part, a standard, or other material in the repository. This is a setting on GitHub, so the user agrees to it first.
+- Copies and forks that others made before the change stay with them. So [section 3](#3-what-must-not-become-public) holds from the first commit.
+
+`docs/template-usage.md` of the template has the steps from the first command to the start of the work, under "Create a repository".
 
 ## 9. Change a rule
 
