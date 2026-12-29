@@ -105,7 +105,7 @@ def check_links(root: Path) -> list[str]:
 
 
 def check_sections(root: Path) -> list[str]:
-    """AGENTS.md names sections of docs/rules.md in words, and not with a link."""
+    """Sections of docs/rules.md that AGENTS.md names in words, and not with a link."""
     rules = root / "docs/rules.md"
     if not rules.exists():
         return []
