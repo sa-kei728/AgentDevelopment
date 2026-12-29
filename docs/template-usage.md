@@ -26,6 +26,7 @@ This template provides a starting point for agent-driven development in any lang
 | `docs/` | Documents in English, with the [rules of development and maintenance](rules.md) |
 | `docs/ja/` | Japanese translations, with the same subfolders and file names |
 | `scripts/setup.sh`, `scripts/setup.ps1` | Installers for the [development tools](tools.md) |
+| `scripts/setup_github.py`, `.github/repository-settings.json`, `.github/rulesets/` | Make the [settings on GitHub](rules.md#8-settings-on-github) that a template does not copy |
 | `.editorconfig`, `.gitattributes`, `.gitignore` | Language-independent defaults |
 
 ## Create a repository
@@ -46,8 +47,8 @@ If you maintain the template, first turn on **Settings > General > Template repo
 - [ ] Check that **Issues** is on in the settings of the repository. If the project does not use issues, delete `.github/ISSUE_TEMPLATE/`, the skill `track-work`, and its part of the rule about the skills in `AGENTS.md`.
 - [ ] `AGENTS.md` tells the agent to bring new rules of work back to `sa-kei728/AgentDevelopment`. If your template is another repository, change the name. If you have none, delete the rule.
 - [ ] In `docs/rules.md`, replace `COMMIT` under "Rules from the template" with the newest commit of the template, so that agents can find what is new later. Without a template, delete that section and its rule in `AGENTS.md`.
-- [ ] Read `docs/rules.md`, change it to fit the project, and make the settings of its table on GitHub. Settings do not come with a template. Make the rulesets that [protect `main`](rules.md#protection-of-main) before the first pull request is merged, and let the one for `main` require the check `Documents`.
-- [ ] Create the labels `agent:chat`, `needs:user`, and `user:todo` with the commands under [Who works on what](rules.md#who-works-on-what). Do not rely on labels coming with a template.
+- [ ] Read `docs/rules.md`, and change it to fit the project.
+- [ ] Look at `.github/repository-settings.json` and `.github/rulesets/`, and run `python3 scripts/setup_github.py` once. It makes the [settings on GitHub](rules.md#8-settings-on-github), the rulesets that [protect `main`](rules.md#protection-of-main), and the labels, which do not come with a template. Do this before the first pull request is merged. The ruleset for `main` requires the check `Documents`: if you delete `.github/workflows/docs.yml`, take the check out of `.github/rulesets/main.json` first.
 - [ ] Add the package managers of the project to `.github/dependabot.yml`.
 - [ ] Try the monthly inspection with `gh workflow run inspection.yml`. If you do not want it, delete `.github/workflows/inspection.yml`, `.github/inspection.md`, and their rules in `AGENTS.md` and `docs/rules.md`.
 - [ ] Look at the day and the time of the weekly reminder in `.github/workflows/user-todo.yml`. If you do not want it, delete the file and its paragraph in `docs/rules.md`.
@@ -82,6 +83,12 @@ It finds your repositories that GitHub links to the template, and those whose `A
 
 ```sh
 gh api "repos/sa-kei728/AgentDevelopment/commits?sha=main&until=CREATED_AT&per_page=1" --jq '.[0].sha'
+```
+
+A project made before the script for the [settings](rules.md#8-settings-on-github) existed can get them from a clone of the template. Compare first:
+
+```sh
+python3 scripts/setup_github.py --repo OWNER/NAME --check
 ```
 
 ## Refine requirements
