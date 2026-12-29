@@ -41,8 +41,8 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 
 - [ ] `README.md` と `README.ja.md` を記入する。
 - [ ] `AGENTS.md` に、プロジェクトの概要とコマンド、1つの言語だけで書く文書を記入する。
-- [ ] 何かを作る前に、エージェントとコンセプトを決め、全体の見本を1つ見る。その後で、最初の要求を `docs/requirements.md` に書く。エージェントに、スキル `refine-requirements` に従うよう頼む。要求を書かないプロジェクトでは、`AGENTS.md` にある要求についてのルール2つと、`docs/rules.md` とその日本語版の対応する2行を削除する。スキルは残す。コンセプトのルールとスキル `freeze-project` が、その手順0を使う。
-- [ ] リポジトリの設定で **Issues** が有効か確かめる。issueを使わないプロジェクトでは、`.github/ISSUE_TEMPLATE/`、スキル `track-work`、`AGENTS.md` のルールを削除する。
+- [ ] 何かを作る前に、エージェントとコンセプトを決め、全体の見本を1つ見る。その後で、最初の要求を `docs/requirements.md` に書く。エージェントに、スキル `refine-requirements` に従うよう頼む。要求を書かないプロジェクトでは、`AGENTS.md` のスキルについてのルールから `refine-requirements` を外し、`docs/rules.md` とその日本語版から、要求についての2行を削除する。スキルは残す。コンセプトのルールとスキル `freeze-project` が、その手順0を使う。
+- [ ] リポジトリの設定で **Issues** が有効か確かめる。issueを使わないプロジェクトでは、`.github/ISSUE_TEMPLATE/`、スキル `track-work` を削除し、`AGENTS.md` のスキルについてのルールからも外す。
 - [ ] `AGENTS.md` には、新しい作業のルールを `sa-kei728/AgentDevelopment` にも反映するルールがある。別のリポジトリをテンプレートにしているなら名前を変え、なければこのルールを削除する。
 - [ ] `docs/rules.md` の「Rules from the template」にある `COMMIT` を、テンプレートの最新のコミットに書き換える。後から増えたルールを、エージェントが見つけるために使う。テンプレートがなければ、この節と `AGENTS.md` のルールを削除する。
 - [ ] `docs/rules.md` を読み、プロジェクトに合わせて直し、表のとおりにGitHubを設定する。設定はテンプレートから引き継がれない。[`main` を保護する](rules.md#main-の保護)rulesetは、最初のプルリクエストをマージする前に作り、`main` のrulesetでは検査 `Documents` を必須にする。
