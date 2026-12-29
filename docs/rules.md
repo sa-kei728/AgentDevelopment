@@ -285,7 +285,7 @@ A template does not copy these settings. [`.github/repository-settings.json`](..
 | Wiki | Not used | See below |
 | Labels `agent:chat`, `needs:user`, `user:todo` | Exist | See [Who works on what](#who-works-on-what) |
 
-Run the script once in a new repository. It needs GitHub CLI, signed in as an administrator, and Python 3.9 or newer. On Windows, write `python` if there is no `python3`.
+Run the script once in a new repository. It needs GitHub CLI, signed in as an administrator, and Python 3.9 or newer. On Windows, write `py` instead of `python3`. If `py` is not found, install Python with `winget install --id Python.Python.3.13 --exact --source winget`, and open a new terminal. A `python` that only prints "Python" is a placeholder of Windows, and not Python.
 
 ```sh
 python3 scripts/setup_github.py          # show what would change, ask, and then do it
