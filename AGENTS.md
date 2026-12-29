@@ -67,5 +67,7 @@ A link leads to the details in `docs/rules.md`, which lists every rule. Read the
 - English is the source of truth: `README.md` and the documents in `docs/` and its subfolders, such as `docs/interfaces/`.
 - Japanese translations are `README.ja.md` and the documents in `docs/ja/`, with the same subfolders and file names as the English documents.
 - When you change a document, update its translation in the same change.
+- Write the notes of a release in both languages: [Releases](docs/rules.md#4-releases).
+- Of the specifications, a website for users shows only the overall one: [Website for users](docs/rules.md#website-for-users).
 - For Japanese readers, start from `README.ja.md` and `docs/ja/`.
 - This file is English only.
