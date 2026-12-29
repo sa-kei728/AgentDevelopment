@@ -7,6 +7,14 @@
 .claude/settings.local.json
 CLAUDE.local.md
 
+# State, plans, and values of Terraform, which can hold secrets in plain text
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+
 # OS and editor files
 .DS_Store
 Thumbs.db

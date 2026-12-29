@@ -21,4 +21,5 @@
 ### ルールと設定
 
 - [ ] GitHubの設定が、`docs/rules.md`の表とファイルのとおりである(`python3 scripts/setup_github.py --check`)
+- [ ] クラウドを使う場合、その設定が、リポジトリのファイルと`docs/rules.md`の「Cloud settings as code」の記録のとおりである
 - [ ] この1か月に守れなかったルールや、不要になったルールがないかを見直した
