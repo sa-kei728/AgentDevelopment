@@ -60,6 +60,8 @@ If you maintain the template, first turn on **Settings > General > Template repo
 
 ## Bring rules to existing projects
 
+Projects ask for a rule with an issue here, and the session of the template writes it. It merges the pull request without a question when the account of the user wrote the issue, the issue says that the user asked for the rule, the change brings in nothing else, the whole difference was read, and all checks have passed. It asks the user before any other merge that changes what a rule means.
+
 A rule goes into the template once. Every project that has the section [Rules from the template](rules.md#rules-from-the-template) then takes it in by itself. Do not keep a list of projects here: it gets old, and it would show the names of private repositories.
 
 A project made before that section existed never looks. When you change a rule in the template, list the projects that use it:
