@@ -19,6 +19,7 @@
 | `.github/ISSUE_TEMPLATE/`、`.github/pull_request_template.md` | issueとプルリクエストのひな形(日本語。英語の短い説明付き) |
 | `.github/dependabot.yml` | 部品の更新を月に1回提案する |
 | `.github/workflows/inspection.yml`、`.github/inspection.md` | 毎月の定期点検のissueを作る(日本語) |
+| `.github/release-checklist.md` | [リリース前のチェックリスト](rules.md#リリース前のチェックリスト)のissueの元になる一覧(日本語) |
 | `.github/workflows/user-todo.yml` | 人にしかできない作業を、週に1回知らせる(日本語) |
 | `.github/workflows/docs.yml`、`scripts/check_docs.py` | 日英の文書の構成がそろっていること、リンク先と名前を挙げた節があることを検査する |
 | `SECURITY.md` | 脆弱性の報告方法 |
@@ -50,6 +51,7 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 - [ ] 使うパッケージマネージャーを `.github/dependabot.yml` に加える。
 - [ ] `gh workflow run inspection.yml` で定期点検を試す。使わないなら、`.github/workflows/inspection.yml` と `.github/inspection.md`、`AGENTS.md` と `docs/rules.md` のルールを削除する。
 - [ ] 週に1回の知らせの曜日と時刻を、`.github/workflows/user-todo.yml` で確かめる。使わないなら、このファイルと、`docs/rules.md` の説明の段落を削除する。
+- [ ] `.github/release-checklist.md` をプロジェクトに合わせて直す。リリースをしないなら、このファイルと、`docs/rules.md` の説明と、`AGENTS.md` のルールを削除する。
 - [ ] 必要なら `LICENSE` を追加する。テンプレートには含まれていない。
 - [ ] 使用する言語に合わせて `.gitignore` に除外設定を追加する。
 - [ ] pstack を使い続けるか決める。外す手順は [harness.md](harness.md#取り外し) を参照。

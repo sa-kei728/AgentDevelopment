@@ -19,6 +19,7 @@ This template provides a starting point for agent-driven development in any lang
 | `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | Forms for issues and pull requests, in Japanese with short English descriptions |
 | `.github/dependabot.yml` | Proposes updates once a month |
 | `.github/workflows/inspection.yml`, `.github/inspection.md` | Creates an issue for the monthly inspection, in Japanese |
+| `.github/release-checklist.md` | List for the issue with the [checks before a release](rules.md#checklist-before-a-release), in Japanese |
 | `.github/workflows/user-todo.yml` | Reminds the user once a week of what only a person can do, in Japanese |
 | `.github/workflows/docs.yml`, `scripts/check_docs.py` | Check that both languages have the same structure, and that links and named sections exist |
 | `SECURITY.md` | How to report a vulnerability |
@@ -50,6 +51,7 @@ If you maintain the template, first turn on **Settings > General > Template repo
 - [ ] Add the package managers of the project to `.github/dependabot.yml`.
 - [ ] Try the monthly inspection with `gh workflow run inspection.yml`. If you do not want it, delete `.github/workflows/inspection.yml`, `.github/inspection.md`, and their rules in `AGENTS.md` and `docs/rules.md`.
 - [ ] Look at the day and the time of the weekly reminder in `.github/workflows/user-todo.yml`. If you do not want it, delete the file and its paragraph in `docs/rules.md`.
+- [ ] Change `.github/release-checklist.md` to fit the project. If the project has no releases, delete it, its part in `docs/rules.md`, and its rule in `AGENTS.md`.
 - [ ] Add a `LICENSE` file if you need one. The template does not include one.
 - [ ] Add ignore rules for your language to `.gitignore`.
 - [ ] Decide whether to keep pstack. To remove it, see [harness.md](harness.md#remove).
