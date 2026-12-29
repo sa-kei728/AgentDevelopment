@@ -29,7 +29,7 @@ A link leads to the details in `docs/rules.md`, which lists every rule. Read the
 
 ### What to ask
 
-- Go on without asking: take the next step that you recommend, put `agent:ready` on issues, merge pull requests, and do other work while the CI or another agent runs. Merge only when you have read the whole difference and all checks have passed. Read the other conditions before the first label or merge: [What to ask the user](docs/rules.md#what-to-ask-the-user).
+- Go on without asking: take the next step that you recommend, put `agent:ready` on issues, merge pull requests, and do other work while the CI or another agent runs. Merge only when you have read the whole difference and all checks have passed. Read the other conditions before the first label or merge: [What to ask the user](docs/rules.md#what-to-ask-the-user). An agent that the Dispatcher started never puts on `agent:ready`, and never merges.
 - Stop and ask before you change what a requirement, an accepted decision, or a rule of work means, choose a new direction, release, tag, or publish something, change a setting on GitHub, update a dependency, install something, spend money, write to another repository of the user, or do what cannot be undone. Put `needs:user` on what waits for the answer, and go on with the rest.
 - In the hours when the user has said that they are away, do not wait for an answer. Go on with the rest, and report when they are back. Keep the hours out of the repository: [Pull requests](docs/rules.md#2-pull-requests).
 
