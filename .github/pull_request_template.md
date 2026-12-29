@@ -12,7 +12,7 @@
 
 ## 確認
 
-<!-- 実行したテストと結果。確かめていないことも書く。 / Tests, results, and what was not checked -->
+<!-- 実行したテストと結果。確認していないことも書く。 / Tests, results, and what was not checked -->
 
 -
 

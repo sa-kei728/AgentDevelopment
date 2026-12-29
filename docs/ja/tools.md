@@ -34,7 +34,7 @@ bash scripts/setup.sh
 
 | ツール | 用途 | Windows | macOS |
 |---|---|---|---|
-| [ghq](https://github.com/x-motemen/ghq) | リポジトリを決まったフォルダ構成で clone する | `winget install --id x-motemen.ghq -e` | `brew install ghq` |
+| [ghq](https://github.com/x-motemen/ghq) | リポジトリを決まったフォルダー構成で clone する | `winget install --id x-motemen.ghq -e` | `brew install ghq` |
 | [fzf](https://github.com/junegunn/fzf) | あいまい検索。ここでは ghq のリポジトリ選択に使う | `winget install --id junegunn.fzf -e` | `brew install fzf` |
 | [lazygit](https://github.com/jesseduffield/lazygit) | 差分の確認やステージングをターミナルの画面上で行う | `winget install --id JesseDuffield.lazygit -e` | `brew install lazygit` |
 | [Worktrunk](https://worktrunk.dev/) | Git worktree を管理する。複数のエージェントを並行して動かしやすくなる | `winget install --id max-sixty.worktrunk -e` | `brew install worktrunk` |
