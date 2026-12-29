@@ -33,11 +33,20 @@ This template provides a starting point for agent-driven development in any lang
 
 If you maintain the template, first turn on **Settings > General > Template repository**. Then do these steps in this order:
 
-1. **Create it from the template.** A new repository is [public](rules.md#public-or-private). On GitHub, select **Use this template** > **Create a new repository**, and clone the result. With GitHub CLI:
+1. **Create it from the template.** A new repository is [public](rules.md#public-or-private). On GitHub, select **Use this template** > **Create a new repository**, and clone the result. With GitHub CLI, copy the files yourself, in Bash (on Windows, Git Bash):
 
    ```sh
-   gh repo create <new-repo> --template <owner>/AgentDevelopment --public --clone
+   gh repo create <new-repo> --public --hash-algorithm sha256 --clone
+   git clone --depth 1 https://github.com/<owner>/AgentDevelopment template-copy
+   git -C template-copy archive HEAD | tar -x -C <new-repo>
+   cd <new-repo>
+   git add --all
+   git add --chmod=+x scripts/setup.sh
+   git commit -m "Initial commit from the template"
+   git push -u origin HEAD:main
    ```
+
+   Do not use `gh repo create --template`. This template stores its commits with SHA-256, and a repository that GitHub makes with SHA-1 stays empty. If a new repository has no files after a minute, it does not help to wait: clone it, and go on from the second command.
 
 2. **Run the script for the settings once,** in the folder of the new repository. Look at `.github/repository-settings.json` and `.github/rulesets/` first. The script makes the [settings on GitHub](rules.md#8-settings-on-github), the rulesets that [protect `main`](rules.md#protection-of-main), and the labels, which do not come with a template. The ruleset for `main` requires the check `Documents`: if you are going to delete `.github/workflows/docs.yml`, take the check out of `.github/rulesets/main.json` first.
 

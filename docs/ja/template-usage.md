@@ -33,11 +33,20 @@
 
 テンプレートの管理者は、事前に **Settings > General > Template repository** を有効にしてください。その後、次の順番で進めます。
 
-1. **テンプレートから作る。** 新しいリポジトリは[公開](rules.md#公開と非公開)にします。GitHub で **Use this template** > **Create a new repository** を選び、できたリポジトリをクローンします。GitHub CLI では次のとおりです。
+1. **テンプレートから作る。** 新しいリポジトリは[公開](rules.md#公開と非公開)にします。GitHub で **Use this template** > **Create a new repository** を選び、できたリポジトリをクローンします。GitHub CLI では、次のとおりに自分でファイルを写します。Bash で実行します(Windows では Git Bash)。
 
    ```sh
-   gh repo create <new-repo> --template <owner>/AgentDevelopment --public --clone
+   gh repo create <new-repo> --public --hash-algorithm sha256 --clone
+   git clone --depth 1 https://github.com/<owner>/AgentDevelopment template-copy
+   git -C template-copy archive HEAD | tar -x -C <new-repo>
+   cd <new-repo>
+   git add --all
+   git add --chmod=+x scripts/setup.sh
+   git commit -m "Initial commit from the template"
+   git push -u origin HEAD:main
    ```
+
+   `gh repo create --template` は使いません。このテンプレートはコミットを SHA-256 で保存していて、GitHub が SHA-1 で作ったリポジトリは空のままになるためです。1分たってもファイルがなければ、待っても直りません。そのリポジトリをクローンし、2つ目のコマンドから続けます。
 
 2. **設定のスクリプトを1回実行する。** 新しいリポジトリのフォルダで行います。先に `.github/repository-settings.json` と `.github/rulesets/` を見ます。テンプレートから引き継がれない[GitHubの設定](rules.md#8-githubの設定)、[`main` を保護する](rules.md#main-の保護)ruleset、ラベルが入ります。`main` のrulesetは、検査 `Documents` を必須にします。`.github/workflows/docs.yml` を削除するつもりなら、先に `.github/rulesets/main.json` からこの検査を外します。
 
