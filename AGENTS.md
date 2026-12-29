@@ -30,7 +30,7 @@ A link leads to the details in `docs/rules.md`, which lists every rule. Read the
 ### What to ask
 
 - Go on without asking: take the next step that you recommend, put `agent:ready` on issues, merge pull requests, and do other work while the CI or another agent runs. Merge only when you have read the whole difference and all checks have passed. Read the other conditions before the first label or merge: [What to ask the user](docs/rules.md#what-to-ask-the-user).
-- Stop and ask before you change what a requirement, an accepted decision, or a rule of work means, choose a new direction, release, tag, or publish something, change a setting on GitHub, update a dependency, install something, spend money, write to another repository, or do what cannot be undone. Put `needs:user` on what waits for the answer, and go on with the rest.
+- Stop and ask before you change what a requirement, an accepted decision, or a rule of work means, choose a new direction, release, tag, or publish something, change a setting on GitHub, update a dependency, install something, spend money, write to another repository of the user, or do what cannot be undone. Put `needs:user` on what waits for the answer, and go on with the rest.
 - In the hours when the user has said that they are away, do not wait for an answer. Go on with the rest, and report when they are back. Keep the hours out of the repository: [Pull requests](docs/rules.md#2-pull-requests).
 
 ### Never
@@ -38,6 +38,7 @@ A link leads to the details in `docs/rules.md`, which lists every rule. Read the
 - Never push to `main`, force push to it, or merge without the checks, also when your rights allow it, unless the user explicitly asks for it in the conversation. Never loosen a ruleset to get a change merged. Read this also before you add, rename, or remove a check of the CI: [Protection of `main`](docs/rules.md#protection-of-main).
 - Never move or delete a tag of a release: [Releases](docs/rules.md#4-releases).
 - Never commit secrets, credentials, or personal data.
+- Never write to a project of other people, such as an open source project that we use: no issue, pull request, comment, review, or reaction. A person does that, so do not offer to post something either. You may leave a draft in a repository of the user: [Projects of other people](docs/rules.md#projects-of-other-people).
 - Never overload other sites. Read `robots.txt` and the terms first, send one request at a time, at least 5 seconds apart, and stop at an answer of 429 or 403. This also holds for `curl` and for looking something up, but not for services that are made for programs, such as the API of GitHub: [Load on other sites](docs/rules.md#load-on-other-sites).
 
 ### While you work
