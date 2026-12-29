@@ -55,7 +55,7 @@ The Agent Dispatcher is a program that starts an agent for each issue that was a
 - You may comment and review, and merge as [above](#what-to-ask-the-user). Do not commit to the branch, except to bring `main` in before the merge, and do not open a second pull request for the issue.
 - When the pull request needs a correction, write it as a review comment, take the label off, and put it on again. The Dispatcher then starts the rework. The limit is [above](#what-to-ask-the-user).
 - Take the issue over only when the user asks for it. Remove the label first, so that the Dispatcher stops.
-- The agent that the Dispatcher started for an issue works on that issue as usual.
+- The agent that the Dispatcher started for an issue works on that issue as usual. It never puts `agent:ready` on an issue, and never merges.
 
 ### Who works on what
 
