@@ -31,13 +31,21 @@ This template provides a starting point for agent-driven development in any lang
 
 ## Create a repository
 
-On GitHub, select **Use this template** > **Create a new repository**. With GitHub CLI:
+If you maintain the template, first turn on **Settings > General > Template repository**. Then do these steps in this order:
 
-```sh
-gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
-```
+1. **Create it from the template.** A new repository is [public](rules.md#public-or-private). On GitHub, select **Use this template** > **Create a new repository**, and clone the result. With GitHub CLI:
 
-If you maintain the template, first turn on **Settings > General > Template repository**.
+   ```sh
+   gh repo create <new-repo> --template <owner>/AgentDevelopment --public --clone
+   ```
+
+2. **Run the script for the settings once,** in the folder of the new repository. Look at `.github/repository-settings.json` and `.github/rulesets/` first. The script makes the [settings on GitHub](rules.md#8-settings-on-github), the rulesets that [protect `main`](rules.md#protection-of-main), and the labels, which do not come with a template. The ruleset for `main` requires the check `Documents`: if you are going to delete `.github/workflows/docs.yml`, take the check out of `.github/rulesets/main.json` first.
+
+   ```sh
+   python3 scripts/setup_github.py
+   ```
+
+3. **Hand over to the session of the new repository.** Open a session of the agent in its folder, and ask it to go through the checklist below. From here on, only [that session](rules.md#one-session-for-each-repository) writes there.
 
 ## Checklist for a new repository
 
@@ -48,7 +56,7 @@ If you maintain the template, first turn on **Settings > General > Template repo
 - [ ] `AGENTS.md` tells the agent to bring new rules of work back to `sa-kei728/AgentDevelopment`. If your template is another repository, change the name. If you have none, delete the rule.
 - [ ] In `docs/rules.md`, replace `COMMIT` under "Rules from the template" with the newest commit of the template, so that agents can find what is new later. Without a template, delete that section and its rule in `AGENTS.md`.
 - [ ] Read `docs/rules.md`, and change it to fit the project.
-- [ ] Look at `.github/repository-settings.json` and `.github/rulesets/`, and run `python3 scripts/setup_github.py` once. It makes the [settings on GitHub](rules.md#8-settings-on-github), the rulesets that [protect `main`](rules.md#protection-of-main), and the labels, which do not come with a template. Do this before the first pull request is merged. The ruleset for `main` requires the check `Documents`: if you delete `.github/workflows/docs.yml`, take the check out of `.github/rulesets/main.json` first.
+- [ ] Check with `python3 scripts/setup_github.py --check` that the settings of step 2 above are in place, before the first pull request is merged.
 - [ ] Add the package managers of the project to `.github/dependabot.yml`.
 - [ ] Try the monthly inspection with `gh workflow run inspection.yml`. If you do not want it, delete `.github/workflows/inspection.yml`, `.github/inspection.md`, and their rules in `AGENTS.md` and `docs/rules.md`.
 - [ ] Look at the day and the time of the weekly reminder in `.github/workflows/user-todo.yml`. If you do not want it, delete the file and its paragraph in `docs/rules.md`.

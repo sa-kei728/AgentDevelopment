@@ -31,13 +31,21 @@
 
 ## リポジトリを作成する
 
-GitHub で **Use this template** > **Create a new repository** を選びます。GitHub CLI では次のとおりです。
+テンプレートの管理者は、事前に **Settings > General > Template repository** を有効にしてください。その後、次の順番で進めます。
 
-```sh
-gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
-```
+1. **テンプレートから作る。** 新しいリポジトリは[公開](rules.md#公開と非公開)にします。GitHub で **Use this template** > **Create a new repository** を選び、できたリポジトリをクローンします。GitHub CLI では次のとおりです。
 
-テンプレートの管理者は、事前に **Settings > General > Template repository** を有効にしてください。
+   ```sh
+   gh repo create <new-repo> --template <owner>/AgentDevelopment --public --clone
+   ```
+
+2. **設定のスクリプトを1回実行する。** 新しいリポジトリのフォルダで行います。先に `.github/repository-settings.json` と `.github/rulesets/` を見ます。テンプレートから引き継がれない[GitHubの設定](rules.md#8-githubの設定)、[`main` を保護する](rules.md#main-の保護)ruleset、ラベルが入ります。`main` のrulesetは、検査 `Documents` を必須にします。`.github/workflows/docs.yml` を削除するつもりなら、先に `.github/rulesets/main.json` からこの検査を外します。
+
+   ```sh
+   python3 scripts/setup_github.py
+   ```
+
+3. **そのリポジトリのセッションに引き継ぐ。** 新しいリポジトリのフォルダでエージェントのセッションを開き、下のチェックリストを進めるように頼みます。ここから先、そのリポジトリに書き込むのは、[そのセッション](rules.md#リポジトリごとに1つのセッション)だけです。
 
 ## 新しいリポジトリのチェックリスト
 
@@ -48,7 +56,7 @@ gh repo create <new-repo> --template <owner>/AgentDevelopment --private --clone
 - [ ] `AGENTS.md` には、新しい作業のルールを `sa-kei728/AgentDevelopment` にも反映するルールがある。別のリポジトリをテンプレートにしているなら名前を変え、なければこのルールを削除する。
 - [ ] `docs/rules.md` の「Rules from the template」にある `COMMIT` を、テンプレートの最新のコミットに書き換える。後から増えたルールを、エージェントが見つけるために使う。テンプレートがなければ、この節と `AGENTS.md` のルールを削除する。
 - [ ] `docs/rules.md` を読み、プロジェクトに合わせて直す。
-- [ ] `.github/repository-settings.json` と `.github/rulesets/` を見て、`python3 scripts/setup_github.py` を1回実行する。テンプレートから引き継がれない[GitHubの設定](rules.md#8-githubの設定)、[`main` を保護する](rules.md#main-の保護)ruleset、ラベルが入る。最初のプルリクエストをマージする前に行う。`main` のrulesetは、検査 `Documents` を必須にする。`.github/workflows/docs.yml` を削除するなら、先に `.github/rulesets/main.json` からこの検査を外す。
+- [ ] 最初のプルリクエストをマージする前に、上の手順2の設定が入っていることを、`python3 scripts/setup_github.py --check` で確かめる。
 - [ ] 使うパッケージマネージャーを `.github/dependabot.yml` に加える。
 - [ ] `gh workflow run inspection.yml` で定期点検を試す。使わないなら、`.github/workflows/inspection.yml` と `.github/inspection.md`、`AGENTS.md` と `docs/rules.md` のルールを削除する。
 - [ ] 週に1回の知らせの曜日と時刻を、`.github/workflows/user-todo.yml` で確かめる。使わないなら、このファイルと、`docs/rules.md` の説明の段落を削除する。
