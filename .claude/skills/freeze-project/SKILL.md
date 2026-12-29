@@ -51,7 +51,7 @@ Put the open points as a checklist into the issue of the freeze. A question that
 
 - Sort the lessons: those that fit every project, and those that make sense only here. The second kind stays in the decision.
 - For each lesson of the first kind, find the step of a rule or a skill where the mistake would have been noticed, and change that step. Add a new rule only when there is no such step.
-- Open a pull request in the template repository, as `AGENTS.md` says. Opening it needs no question, but merging it does. Do not name the project there.
+- Open an issue in the template repository, as `AGENTS.md` says. It needs no question. Do not name the project there.
 
 ## 6. Go on again
 
