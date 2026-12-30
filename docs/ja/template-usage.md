@@ -66,6 +66,7 @@
 - [ ] `docs/rules.md` の「Rules from the template」にある `COMMIT` をテンプレートの最新のコミットに書き換える。後から増えたルールをエージェントが見つけるために使う。テンプレートがなければ、この節と `AGENTS.md` のルールを削除する。
 - [ ] `docs/rules.md` を読み、プロジェクトに合わせて変更する。
 - [ ] 最初のプルリクエストをマージする前に、上の手順2の設定が入っていることを、`python3 scripts/setup_github.py --check` で確認する。
+- [ ] ビルドとテストのコマンドができたら、[Agent Dispatcherへの登録](rules.md#dispatcherへの登録)を依頼する。Dispatcherを使わないなら、`docs/rules.md` にあるDispatcherの3つの節と、表のその行、監視されているかを確認する `AGENTS.md` のルールを削除する。
 - [ ] 使うパッケージマネージャーを `.github/dependabot.yml` に追加する。
 - [ ] `gh workflow run inspection.yml` で定期点検を試す。使わないなら、`.github/workflows/inspection.yml` と `.github/inspection.md`、`AGENTS.md` と `docs/rules.md` のルールを削除する。
 - [ ] 週に1回の知らせの曜日と時刻を、`.github/workflows/user-todo.yml` で確認する。使わないなら、このファイルと、`docs/rules.md` の説明の段落を削除する。
