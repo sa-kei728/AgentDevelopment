@@ -22,6 +22,7 @@ Agents read `AGENTS.md` every time, so a rule that they must follow is there too
 | When all open work waits for something outside the project, review the requirements and propose what to do next | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) |
 | When the user has to fill in a web page, give a link that fills in what the site supports, and say what is left to enter by hand | [Links to web pages](#links-to-web-pages) |
 | Record bugs, features, and later work as issues with a type | [`track-work`](../.claude/skills/track-work/SKILL.md) |
+| Every repository goes through the Agent Dispatcher. Where it does not watch yet, ask for the registration, and go on yourself until then | [Registration with the Dispatcher](#registration-with-the-dispatcher) |
 | Where the Agent Dispatcher watches, hand work over to it unless a session has to do it, and put work that follows other work in order with "blocked by" | [What to hand over to the Dispatcher](#what-to-hand-over-to-the-dispatcher) |
 | Leave issues with the label `agent:ready`, and their pull requests, to the Agent Dispatcher | [Issues of the Agent Dispatcher](#issues-of-the-agent-dispatcher) |
 | Show with labels and comments which agent works on what, what waits for the user, and what only the user can do | [Who works on what](#who-works-on-what) |
@@ -71,7 +72,7 @@ A session that works in several repositories follows the rules of only one of th
 
 - **Write only in the repository of the session.** You may read others.
 - **When another repository of the user has to change, open one issue there,** and nothing else: no pull request, no merge, and no `agent:ready`. Look first for an issue about the same thing. Write it so that somebody who does not know this conversation can work on it: what is wrong or wanted, why, how to see that it is done, and whether the user asked for it. The session of that repository decides on it. In a public repository, do not name private projects. For projects of other people, see [below](#projects-of-other-people).
-- **Implement only what belongs to a session** where another agent implements the issues by itself: [What to hand over to the Dispatcher](#what-to-hand-over-to-the-dispatcher). In a repository without such an agent, the session implements the changes itself.
+- **Implement only what belongs to a session** where another agent implements the issues by itself: [What to hand over to the Dispatcher](#what-to-hand-over-to-the-dispatcher). In a repository without such an agent, the session implements the changes itself, and asks for the [registration](#registration-with-the-dispatcher).
 - **Find out when a session starts whether such an agent works here.** For the Agent Dispatcher, the way is [below](#issues-of-the-agent-dispatcher). When there is none, or you cannot find out, implement the issues yourself. That nobody else picks them up is no reason to stop, or to ask the user.
 - **The end of a request is not the end of the session.** When you have reached the end that a request names, go on with the open issues that you may do [without asking](#what-to-ask-the-user). Stop there only when the user says so, such as "stop after that". This is not for an agent that the Dispatcher started: it works only on its own issue.
 - **Look at the pull requests that wait for a review first** when a session starts. Nobody else merges them.
@@ -79,7 +80,7 @@ A session that works in several repositories follows the rules of only one of th
 
 ### Issues of the Agent Dispatcher
 
-The Agent Dispatcher is a program that starts an agent for each issue that was approved with the label `agent:ready`. When another session works on the same issue, the work is done twice, and one of the two results is thrown away. A project without this label needs nothing from this section.
+The Agent Dispatcher is a program that starts an agent for each issue that was approved with the label `agent:ready`. When another session works on the same issue, the work is done twice, and one of the two results is thrown away.
 
 - The Dispatcher watches only the repositories that somebody registered. A repository that does not have the label is not one of them. When it has the label, run this on the computer with the Dispatcher, on Windows inside WSL2. It only reads:
 
@@ -95,6 +96,17 @@ The Agent Dispatcher is a program that starts an agent for each issue that was a
 - When the pull request needs a correction, write it as a review comment, take the label off, and put it on again. The Dispatcher then starts the rework. The limit is [above](#what-to-ask-the-user).
 - Take the issue over only when the user asks for it. Remove the label first, so that the Dispatcher stops.
 - The agent that the Dispatcher started for an issue works on that issue as usual. It never puts `agent:ready` on an issue, and never merges.
+
+### Registration with the Dispatcher
+
+The user has decided that implementation goes through the Dispatcher in every repository, and not only where somebody happened to register it. So the way of working is the same everywhere, and the sessions have time for the requirements and the reviews.
+
+- **When the Dispatcher does not watch this repository,** the session opens one issue in `sa-kei728/agent-dispatcher` that asks for the registration. Look first, also among the closed issues: when there is one about this repository, do not write a second one.
+- **Write into it what the registration needs:** the name of the repository, the commands that build and test it, how long they take, what has to be installed or downloaded first, and that this rule is the reason. The session of that repository decides when to do it. The user has to make a token for it.
+- **That repository is public.** When yours is private, leave its name out of the issue, and tell the user which one it is.
+- **Do not wait for it.** Until the Dispatcher watches, implement the issues yourself, and do not put `agent:ready` on them.
+- **When you cannot find out whether it watches,** do not ask for the registration. Say so to the user, and go on yourself.
+- **The template is the exception.** `sa-kei728/AgentDevelopment` stands above the projects: its work is to settle rules with the user and to word them, and the table [below](#what-to-hand-over-to-the-dispatcher) gives that to a session. A project with a frozen development does not need the registration either.
 
 ### What to hand over to the Dispatcher
 

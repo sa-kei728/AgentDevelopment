@@ -66,6 +66,7 @@ If you maintain the template, first turn on **Settings > General > Template repo
 - [ ] In `docs/rules.md`, replace `COMMIT` under "Rules from the template" with the newest commit of the template, so that agents can find what is new later. Without a template, delete that section and its rule in `AGENTS.md`.
 - [ ] Read `docs/rules.md`, and change it to fit the project.
 - [ ] Check with `python3 scripts/setup_github.py --check` that the settings of step 2 above are in place, before the first pull request is merged.
+- [ ] Ask for the [registration with the Agent Dispatcher](rules.md#registration-with-the-dispatcher), as soon as the commands that build and test the project exist. If you do not use the Dispatcher, delete the three sections about it in `docs/rules.md`, their rows in its table, and the rule in `AGENTS.md` that asks whether it watches.
 - [ ] Add the package managers of the project to `.github/dependabot.yml`.
 - [ ] Try the monthly inspection with `gh workflow run inspection.yml`. If you do not want it, delete `.github/workflows/inspection.yml`, `.github/inspection.md`, and their rules in `AGENTS.md` and `docs/rules.md`.
 - [ ] Look at the day and the time of the weekly reminder in `.github/workflows/user-todo.yml`. If you do not want it, delete the file and its paragraph in `docs/rules.md`.
