@@ -28,6 +28,7 @@ Agents read `AGENTS.md` every time, so a rule that they must follow is there too
 | Show with labels and comments which agent works on what, what waits for the user, and what only the user can do | [Who works on what](#who-works-on-what) |
 | Mark the comments that an agent writes, so that those of the user can be told apart | [Comments of the user](#comments-of-the-user) |
 | Keep the settings of cloud services as code, without secrets, so that they can be built again | [Cloud settings as code](#cloud-settings-as-code) |
+| Design cloud services so that a login and rights protect them, a leaked token does little harm, and data can be brought back | [Design of cloud services](#design-of-cloud-services) |
 | Send few requests to other sites, slowly, and stop when a site refuses | [Load on other sites](#load-on-other-sites) |
 | Leave everything that is written to the projects of other people to a person | [Projects of other people](#projects-of-other-people) |
 | Write each decision in a file of its own, named after its issue, and keep work that has an issue out of the work log | [Records of changes](#records-of-changes) |
@@ -233,6 +234,36 @@ What runs in the cloud must be possible to build again from the repository. A se
 - **Before you choose a service or a tool:** find out whether its settings can be code. If not, say so when you propose it.
 
 When a project already has cloud settings, list in this section where each one is described now, and make an issue for those that are not code yet.
+
+### Design of cloud services
+
+The section above says how to record the settings. This one says how to design and protect what runs in the cloud. A project without a cloud service needs nothing from it.
+
+**Access**
+
+- **An identifier is not a secret.** The ID of an account or a project only names it. Do not rely on hiding it: a login and rights have to protect the service, also when everybody knows the ID. It still [stays out](#cloud-settings-as-code) of documents and code.
+- **Closed by default.** As long as no rule says who may come in, nobody can use the service. Do not rely on one layer only: a program behind a login page also checks for itself that the login took place.
+- **One token for each purpose,** with only the rights that it needs, and with an expiry date. A token that can change settings lasts one day, and is deleted after the work.
+- **Choose the design with fewer secrets,** such as a connection that the platform makes by itself instead of one with a password. What does not exist cannot leak.
+- **Two-factor authentication** is on for the accounts of the cloud service and of GitHub. The user checks this.
+
+**Operation**
+
+- **Separate production from tests:** each has a database and secrets of its own.
+- **For each place that holds data,** write down how to bring the data back, how far back that is possible, and on which day somebody last tried it.
+- **Errors in production** leave a record that can be read later. Personal data and secrets do not go into it.
+- **Before you choose a service,** find out the price, the limits of the free plan, and what happens beyond them: does it stop, or does it cost money?
+
+**Workflows on GitHub**
+
+- Pin each action to its full commit SHA, and give `permissions` only what the workflow needs.
+- Never run code from outside, such as that of a pull request from a fork, where it can read secrets. This is the danger of `pull_request_target` and `workflow_run`.
+
+**When a secret has leaked,** tell the user at once, but not in a public issue. Then, in this order: make the old one invalid, make a new one, and look into the audit log for what was done with the old one. To delete the text that showed it is not enough.
+
+**Before you change the design,** read the newest official documents of the service. When you do not follow something that they recommend, write it and the reason into the [record of the decision](#records-of-changes).
+
+These rules are based on documents of [AWS](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/security.html) (also on [identifiers](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html)), [Azure](https://learn.microsoft.com/azure/well-architected/security/principles), [Google Cloud](https://docs.cloud.google.com/architecture/framework/security), [Cloudflare](https://developers.cloudflare.com/workers/best-practices/workers-best-practices/), and [GitHub](https://docs.github.com/en/actions/reference/security/secure-use).
 
 ### Load on other sites
 

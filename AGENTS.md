@@ -54,7 +54,7 @@ A link leads to the details in `docs/rules.md`, which lists every rule. Read the
 - Write each decision in a file of its own, `docs/decisions/D-<number>.md`, with the number of its issue: [Records of changes](docs/rules.md#records-of-changes).
 - Keep the complexity of a function at 10 or less, give new functions types, and write each value in one place. Do not add to a list of old problems to get a check to pass: [Maintenance of the code](docs/rules.md#maintenance-of-the-code).
 - When you change a command, an API, a protocol, or a file format that others use, change its document in `docs/interfaces/` in the same change: [Specifications of interfaces](docs/rules.md#specifications-of-interfaces).
-- Write each cloud setting as code in the repository, without secrets or values that show whose account it is. When a tool cannot describe it, write down the value and the steps. Show the user what will change before you apply it: [Cloud settings as code](docs/rules.md#cloud-settings-as-code).
+- Write each cloud setting as code in the repository, without secrets or values that show whose account it is. When a tool cannot describe it, write down the value and the steps. Show the user what will change before you apply it: [Cloud settings as code](docs/rules.md#cloud-settings-as-code). Before you design or change something in the cloud, or make a token for it, read [Design of cloud services](docs/rules.md#design-of-cloud-services).
 - When the user has to fill in a web page, give a link that fills in what the site supports: [Links to web pages](docs/rules.md#links-to-web-pages).
 
 ### Before you finish
