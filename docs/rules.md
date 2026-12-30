@@ -35,6 +35,7 @@ Agents read `AGENTS.md` every time, so a rule that they must follow is there too
 | Show on a website for users how to use the product and the overall specification, and leave the internal documents out | [Website for users](#website-for-users) |
 | Keep functions simple, give them types, and write each value in one place. Let the CI check it | [Maintenance of the code](#maintenance-of-the-code) |
 | Describe the commands, APIs, and file formats that others use in one place, and change it together with the code | [Specifications of interfaces](#specifications-of-interfaces) |
+| Raise the version by what changes for the users, and go on reading every data format that was released | [Versions and compatibility](#versions-and-compatibility) |
 
 ### What to ask the user
 
@@ -217,7 +218,7 @@ An interface is what a program or a person outside the repository relies on, and
 - **No copies:** the specification of a feature says why, how it behaves, and when it is accepted, and links to the document of the interface. Instructions for users stay in the guides.
 - **Same change:** change the document together with the interface. Write a new interface there before you build it.
 - **Check:** a test compares the names in the document with the code, such as commands, options, paths, and fields, and fails when only one of them changes. Compare the explanations by reading the difference. When a tool already makes the document from the code, use that instead of the test.
-- **Incompatible changes:** follow the rule for [versions](#4-releases), and say in the release notes what the user has to do. Raise the number of the format or the protocol when it has one.
+- **Incompatible changes:** [Versions and compatibility](#versions-and-compatibility) says what is one, what has to go on working, and which numbers to raise.
 
 When a project already has interfaces, list in this section where each one is described now, and make an issue for bringing them together. Until then, that list says what to change.
 
@@ -335,12 +336,39 @@ A website of the project is for the people who use the product. Internal documen
 
 ## 4. Releases
 
-- Versions look like `v1.2.3`. Until 1.0, a new feature or an incompatible change raises the middle number, and only corrections raise the last one. A change is incompatible when somebody who uses an [interface](#specifications-of-interfaces) has to change something so that it goes on working. Write here what has to be true before 1.0.
+- Versions look like `v1.2.3`. [Versions and compatibility](#versions-and-compatibility) says which number to raise, and what has to go on working.
 - A person agrees before a version is tagged, and again before it is published.
 - Publish every version as a normal release, and not as a pre-release, also before 1.0. People are meant to use these versions too, and GitHub never shows a pre-release as the latest version.
 - Never move or delete the tag of a release. If something fails after the tag, correct it and use the next version. One name must not stand for two contents.
 - Write the notes of a release in English and in Japanese, and put both into the text of the release, English first. The page of the releases on GitHub cannot switch the language. When a script adds a list of changes, one list is enough for both.
 - When a release has a serious problem, do not delete it. Write the problem, the versions that have it, and what to do instead at the top of its notes, in both languages. Publish a corrected version, and link to it. If it is a vulnerability, publish the corrected version first.
+
+### Versions and compatibility
+
+Users want to know whether they can update without changing anything, and whether their data survives. The number and the release notes have to answer that. A change is incompatible when somebody who uses an [interface](#specifications-of-interfaces) has to change something so that it goes on working.
+
+| | Until 1.0 | From 1.0 on |
+|---|---|---|
+| Incompatible change | The middle number: `v0.5.0` to `v0.6.0` | The first number: `v1.5.0` to `v2.0.0` |
+| New feature, or the announcement that something goes away | The middle number | The middle number |
+| Only corrections | The last number | The last number |
+| Announcement before something goes away or changes | Not needed. The change can come at once | At least one release that still has it and shows a warning. It goes away when the first number goes up |
+
+Only this table differs before and after 1.0. Until 1.0 the form is still being found, so changes are quick. Version 1.0 is the promise not to break anything without an announcement. All other rules hold from the first release, because the data of the users stays with them.
+
+- **Version 1.0** needs all of this: the requirements with the highest priority are met, the checks with real hardware that they need are done, the documents of the interfaces and their tests are complete, the release before had no incompatible change, and the user agrees. Write here what else has to be true in this project.
+- **What is covered:** what the documents in `docs/interfaces/` describe. Say there also what is not covered. Of a command, the names, options, defaults, exit codes, and JSON output are covered. The wording that it shows to people is not.
+- **Same form, other meaning:** a change of a default, a unit, or a meaning is incompatible, also when nothing looks different.
+- **Corrections:** bringing the behaviour back to what the document says is a correction. Changing what the document promises is not.
+- **Supported environments:** to stop supporting an operating system, a framework, or a version of one is incompatible, because the user has to change their environment.
+- **Numbers of formats:** give saved files, JSON for other programs, and protocols a number of their own from the first release on, apart from the version of the product. Raise it when an older program would read the data wrongly. A new field that can be ignored does not raise it.
+- **Old data:** a new version reads every format that was ever released, also one from before 1.0. To stop reading one is incompatible, and needs a way to convert the data.
+- **Newer data:** refuse a number that the program does not know, and show both numbers. Never guess, and leave the data as it is.
+- **Unknown fields:** ignore them in data that a program writes, so that new fields break nothing. In settings that a person writes, they are an error, because they are usually a typing mistake.
+- **Parts in other repositories:** write which versions of the other part work, and record in one place the combinations that were tested.
+- **Samples:** keep a sample of every released format in the repository. A test reads all of them on each run of the CI.
+- **Release notes:** always have a section about incompatible changes that says what the user has to do. Write "None" when there are none: until 1.0, the number does not tell them apart from new features.
+- **Vulnerabilities:** a correction may break compatibility without an announcement. The rules for the number and the release notes still hold.
 
 ### Checklist before a release
 
@@ -362,7 +390,7 @@ Only the newest release gets fixes. [SECURITY.md](../SECURITY.md) says how to re
 
 - [Dependabot](../.github/dependabot.yml) proposes updates of dependencies and GitHub Actions once a month, in groups. Nothing is merged without a person. If a check fails, leave out only the part that causes it.
 - An update that fixes a known vulnerability comes at once. Look at it first.
-- Support one version of a large base, such as a framework or an operating system, at a time. Raise it in a change of its own, with an issue: read its migration guide, run every test, and record the decision.
+- Support one version of a large base, such as a framework or an operating system, at a time. Raise it in a change of its own, with an issue: read its migration guide, run every test, and record the decision. When users have to change their environment for it, it is an [incompatible change](#versions-and-compatibility).
 
 ## 7. Monthly inspection
 
