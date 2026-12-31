@@ -85,6 +85,8 @@ The text of each such pull request says in a few lines what a project has to cha
 
 A rule goes into the template once. Every project that has the section [Rules from the template](rules.md#rules-from-the-template) then takes it in by itself. Do not keep a list of projects here: it gets old, and it would show the names of private repositories.
 
+Do not wait for them to look. Right after the merge of a change of a rule, the session of the template tells the session of every such project that it can reach: the commit, the pull request, and what to change. The message asks them to take it in up to the merge, [without a question to the user](rules.md#rules-from-the-template). Sessions that are not running find the change when they start.
+
 A project made before that section existed never looks. When you change a rule in the template, list the projects that use it:
 
 ```sh

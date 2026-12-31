@@ -53,7 +53,7 @@ Wait for the user, and notify them, only for the right column. Decide everything
 |---|---|
 | Take the next step that you recommend, and do other work while the CI or another agent runs | Requirements: choose a new direction, or change what a requirement, an accepted decision, or a rule of work means |
 | Merge, when you have read the whole difference and all checks have passed | Work that needs a person, such as a check with real hardware |
-| Put `agent:ready` on issues, where the Dispatcher watches | Release, tag, or publish. The agreement must come from the user in this session |
+| Put `agent:ready` on issues, where the Dispatcher watches | Whether to release a version. The user decides it once, in this session. After that, [go on](docs/rules.md#one-decision-for-a-release) until it is published, without asking again |
 | Open an issue in another repository of the user, or create a missing label that the rules name | What you cannot decide alone, for the first time: write anything else there, change a setting on GitHub or of a cloud service, update a dependency, install something, spend money, or do what cannot be undone |
 
 - Where `docs/rules.md` or a skill says that you must ask, or in so many words that you need not, follow it. Write the answer to a question of the last row down as a rule, so that nobody asks it again.
@@ -67,7 +67,7 @@ This part is not for an agent that the Dispatcher started: it works only on its 
 
 - Look first at the pull requests that wait for a review.
 - Find out whether the Agent Dispatcher watches this repository. When it does, hand issues over to it unless a session has to do them, and set "blocked by" on work that follows other work. When it does not, ask for it with one issue in `sa-kei728/agent-dispatcher`, except in the template, in a frozen project, and while there is nothing to build or test. Until it watches, or when you cannot find out, implement the issues yourself, without `agent:ready` and without asking.
-- Look for new rules in the template, also once a day in a long session and before a release. Take them in, and report what you left out.
+- Look for new rules in the template, also once a day in a long session and before a release. Take them in, and report what you left out. When the session of the template or of the Agent Dispatcher tells you about a change, take it in at once and merge it [without a question](docs/rules.md#rules-from-the-template), except in the cases named there.
 - Tell the user when there is an open issue `定期点検` (monthly inspection).
 
 ### While you work
