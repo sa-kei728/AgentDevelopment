@@ -1,4 +1,5 @@
 # Once a week, writes what only the user can do into one issue, so that GitHub notifies the user.
+# It also takes the label agent:chat off what is closed, because a session can forget it.
 # docs/rules.md says more under "Who works on what". GitHub stops the schedule after 60 days without activity.
 name: user-todo
 
@@ -10,6 +11,7 @@ on:
 permissions:
   contents: read
   issues: write
+  pull-requests: write # For the label of a closed pull request.
 
 concurrency:
   group: user-todo
@@ -56,3 +58,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           OWNER: ${{ github.repository_owner }}
+
+      - name: Take agent:chat off what is closed
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          # The list also holds the pull requests.
+          numbers=$(gh api --paginate "repos/$GH_REPO/issues?state=closed&labels=agent:chat" --jq '.[].number')
+          for number in $numbers; do
+            echo "#$number"
+            gh api --silent -X DELETE "repos/$GH_REPO/issues/$number/labels/agent:chat"
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
