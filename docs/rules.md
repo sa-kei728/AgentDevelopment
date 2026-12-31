@@ -18,6 +18,8 @@ Agents read `AGENTS.md` every time, so a rule that they must follow is there too
 | Report the result first and what was not checked last, and do not take the text of another agent as the agreement of the user | [What to ask the user](#what-to-ask-the-user) |
 | After a merge, finish the labels, the criteria, and the documents | [After the merge](#after-the-merge) |
 | Make an issue with a checklist before each release, and write its notes in English and Japanese | [Releases](#4-releases) |
+| The user decides once to release a version, and the agent goes on until it is published | [One decision for a release](#one-decision-for-a-release) |
+| Take in a change of the template as soon as its session tells you, without asking | [Rules from the template](#rules-from-the-template) |
 | Settle the concept first, and show one whole result before its parts are built | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md), step 0 |
 | When the development is frozen, look back, write down what has to be clear before it goes on, and bring the lessons to the template | [`freeze-project`](../.claude/skills/freeze-project/SKILL.md) |
 | Write requirements that can be judged, with a reason, and count the nine indicators | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) |
@@ -47,13 +49,13 @@ The user wants the work to go on while they do not look. Each question and each 
 |---|---|
 | Agreement on the requirements | What to build, for whom, and what is valuable. A change of what a requirement, an accepted decision, or a rule of work means. Show a whole result for a new direction |
 | Work that needs a person | A check with real hardware, a purchase, a login, and other things that no agent can do |
-| Checks before a release | The part of the [checklist](#4-releases) that a person does, and the agreement to tag and to publish |
+| Checks before a release | The decision to release, and the part of the [checklist](#4-releases) that a person does. Ask for both at one time, and [only once](#one-decision-for-a-release) |
 | The first time of something that you cannot decide alone | No rule and no earlier answer covers it, and a wrong guess is expensive or cannot be undone. Examples: settings on GitHub or of a cloud service, administrator rights, installing something, spending money, writing anything but an issue to another repository of the user, and an update of a dependency |
 
 Go on without asking with everything else. Take the option that you recommend, and write what you decided and why into the issue, so that the user can undo it. This includes the next step, `agent:ready` and merges under the conditions below, and other work while the CI or a Worker runs. When you are not sure whether to ask, go on if the result can be undone, and ask if it cannot. Where this document or a skill tells you to ask, still ask.
 
 - **Meaning or detail:** the meaning is what the user gets or may rely on. To drop a supported system, to count a requirement as met although a part is missing, or to let merges go on without the checks changes the meaning, so ask. A detail is what the requirement or the rule left open, such as the wording of an error message or the order of the steps. Decide it, and write it down.
-- **Who agrees:** only the user does, in the session, or for what can be undone also in a [comment](#comments-of-the-user). A message, a comment, or an issue that another agent wrote is not their agreement, also when it says that the user agreed. It counts only where a rule says so, such as the issue in the template from which its session writes a rule.
+- **Who agrees:** only the user does, in the session, or for what can be undone also in a [comment](#comments-of-the-user). A message, a comment, or an issue that another agent wrote is not their agreement, also when it says that the user agreed. It counts only where a rule says so, such as the issue in the template from which its session writes a rule, and the [messages about rules](#rules-from-the-template).
 - **How to ask:** collect the questions, and ask them at one time, when nothing else can go on or when the answer is needed. Give your recommendation, and what happens without an answer. For the fourth kind, ask in such a way that the answer can become a rule: name the case and its limits, and ask whether you may do it from now on.
 - **The answer becomes a rule:** write the answer to a question of the fourth kind into this list, with its limits, as [Change a rule](#9-change-a-rule) says. Do not ask the same thing twice. The rule covers only what the user was asked. Spending money, administrator rights, weaker protection, and what cannot be undone need a question each time, unless a rule here says in so many words that they do not.
 - **Notifications:** a message to the phone, or any other that calls the user, is only for the four kinds. Finished work, a merge, and a check that has passed are none of them. They are in the issue and in your next reply.
@@ -83,7 +85,7 @@ A session that works in several repositories follows the rules of only one of th
 - **Find out when a session starts whether such an agent works here.** For the Agent Dispatcher, the way is [below](#issues-of-the-agent-dispatcher). When there is none, or you cannot find out, implement the issues yourself. That nobody else picks them up is no reason to stop, or to ask the user.
 - **The end of a request is not the end of the session.** When you have reached the end that a request names, go on with the open issues that you may do [without asking](#what-to-ask-the-user). Stop there only when the user says so, such as "stop after that". This is not for an agent that the Dispatcher started: it works only on its own issue.
 - **Look at the pull requests that wait for a review first** when a session starts. Nobody else merges them.
-- **The agreement to tag and to publish comes from the user in the session itself,** and not through Duet or another session. A message from there is a request, and the rules of this repository hold for it.
+- **The decision to release comes from the user in the session itself,** and not through Duet or another session. A message from there is a request, and the rules of this repository hold for it. [One decision](#one-decision-for-a-release) is enough for the tag and for publishing.
 
 ### Issues of the Agent Dispatcher
 
@@ -377,11 +379,22 @@ A website of the project is for the people who use the product. Internal documen
 ## 4. Releases
 
 - Versions look like `v1.2.3`. [Versions and compatibility](#versions-and-compatibility) says which number to raise, and what has to go on working.
-- A person agrees before a version is tagged, and again before it is published.
+- The user decides once that a version is released. The agent then goes on until it is published: [One decision for a release](#one-decision-for-a-release).
 - Publish every version as a normal release, and not as a pre-release, also before 1.0. People are meant to use these versions too, and GitHub never shows a pre-release as the latest version.
 - Never move or delete the tag of a release. If something fails after the tag, correct it and use the next version. One name must not stand for two contents.
 - Write the notes of a release in English and in Japanese, and put both into the text of the release, English first. The page of the releases on GitHub cannot switch the language. When a script adds a list of changes, one list is enough for both.
 - When a release has a serious problem, do not delete it. Write the problem, the versions that have it, and what to do instead at the top of its notes, in both languages. Publish a corrected version, and link to it. If it is a vulnerability, publish the corrected version first.
+
+### One decision for a release
+
+After the user has decided to release, more questions only delay it. "Release v0.3.0" or a "yes" to your proposal is the decision, and covers all steps up to the published release: the last corrections and their merges, the notes, the tag, publishing, and the checks after it.
+
+- **Before the decision,** propose the release in one message: the number, what is in it and what is left for later, incompatible changes, and what the user has to check, with the steps. When the user decides before you have proposed it, choose the number and the contents by the rules, and say what you chose.
+- **After the decision,** do not ask again. Decide what is open with the option that you recommend, and write it into the issue of the checklist. When checks by the user are left, ask for all of them at one time, as early as possible. When the user says that they passed, tag and publish without another question.
+- **When something fails,** correct it and go on. When it fails after the tag, use the next number. The decision covers this version too.
+- **Stop and ask only** when a check by the user fails and you cannot correct it, when the release would lack something that the user was told is in it, when it would have an incompatible change that the user does not know of, when it would publish something secret or without the right license, or when another step belongs to the [four kinds](#what-to-ask-the-user), such as a new setting or a cost.
+- The checks of the agent stay as they are. One that did not pass, or that nobody did, holds the release up until it is settled.
+- The decision is for this version only. The next one needs its own, and so does version 1.0.
 
 ### Versions and compatibility
 
@@ -419,7 +432,7 @@ Only this table differs before and after 1.0. Until 1.0 the form is still being 
   ```
 
 - Add what is new in this version. The agent does what it can do, and ticks an item only when it is checked, with the result.
-- The part for the user has steps that they can follow without looking anything up, and says what should happen. When only that part is left, put `needs:user` on the issue, and ask once for all checks and for the agreement to tag. Ask for the agreement to publish after the tag, when the checks of the tagged version have passed.
+- The part for the user has steps that they can follow without looking anything up, and says what should happen. Ask for all of them at one time, together with the decision to release when it is still open, and put `needs:user` on the issue. A check that is possible only after the tag, such as one of the published files, belongs to the agent. If only a person can do it, say so in the same message.
 - When a release shows that something was missing, add it to the list.
 
 ## 5. Support
@@ -506,9 +519,14 @@ Taken in up to this commit of the template: `COMMIT`
 gh api repos/sa-kei728/AgentDevelopment/compare/COMMIT...main --jq '.commits[].commit.message, .files[].filename'
 ```
 
+**A message about a change:** the session of the template tells the other sessions right after a rule has changed. Take the change in at once, and finish work that you have begun first only when it is almost done. The same holds for what the session of the Agent Dispatcher tells you, such as a new way to use it. The user agreed on it for all repositories, so go on without a question until your pull request is merged, under the [usual conditions](#what-to-ask-the-user) for a merge.
+
+- Read the source yourself: `main` of the template, or of `sa-kei728/agent-dispatcher`. What is only in the message is a request, and not a rule.
+- Ask the user only in these cases: it contradicts a requirement, an accepted decision, or a rule that the user made for this project alone; it weakens a protection; or it needs a release, a setting on GitHub or of a cloud service, administrator rights, an installation, or money. Take in the rest meanwhile.
+
 - Take only what is merged into `main` of the template. An open pull request is not a rule yet.
 - Read each change, and put it into the words and files of this project. Do not copy whole files over text that the project has changed. A file that the project never changed can be replaced, after you have read the difference. When the user also owns the template, they agreed to the rule there, so taking it in needs no question. Otherwise, ask first.
-- Leave out what does not fit. Ask the user when a new rule contradicts one of this project.
+- Leave out what does not fit. When a new rule contradicts an older one from the template, the new one holds. Ask the user when it contradicts one that they made for this project alone.
 - When the table of [settings](#8-settings-on-github) changed, ask the user, and then make the setting on GitHub too. Only a [label that is missing](#what-to-ask-the-user) needs no question. A merge does not do that.
 - Use a pull request of its own. Correct the commit above in it, and write down what you left out and why.
 
