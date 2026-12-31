@@ -25,7 +25,7 @@ The forms in `.github/ISSUE_TEMPLATE/` have the same sections for people. When y
 4. **Task:** create it as soon as you decide not to do something now. If it belongs to a feature, make it a sub-issue of that feature. If only a person can do it, add the label `user:todo` and its comment, as `docs/rules.md` says under "Who works on what".
 5. **Never write** passwords, tokens, personal data, home folders, or internal addresses. Issues of a public repository are public, and stay in e-mails after you delete them. Report a security problem to the user, and not in a public issue.
 6. **Pull request:** `.github/pull_request_template.md` has the sections. Write `Closes #1` for an issue that is done with the merge, and `Refs #1` for a part of it.
-7. **Close** an issue when its criteria are met and checked, or with a comment that says why it will not be done. Do not tick a box that nobody checked.
+7. **Close** an issue when its criteria are met and checked, or with a comment that says why it will not be done. Do not tick a box that nobody checked. Before you close it, tick each criterion that was checked, and say in the comment why the others stay empty.
 
 ## Commands
 
