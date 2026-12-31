@@ -88,6 +88,7 @@ This part is not for an agent that the Dispatcher started: it works only on its 
 ### Before you finish
 
 - Run the relevant checks. Report the result first, and what was not checked last.
+- In an answer to the user, write each issue and pull request as a link, never only as a number. When they have to read or answer something, [link the comment itself](docs/rules.md#links-to-web-pages).
 - Use the sections of `.github/pull_request_template.md` for every pull request, in Japanese.
 - After a merge, follow [this list](docs/rules.md#after-the-merge).
 - When you reach the end that a request names, go on with the open issues that need no question, unless the user told you to stop there. Look at the open issues again before you say that no work is left.
