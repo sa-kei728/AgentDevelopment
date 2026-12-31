@@ -30,7 +30,7 @@ Agents read `AGENTS.md` every time, so a rule that they must follow is there too
 | Keep the settings of cloud services as code, without secrets, so that they can be built again | [Cloud settings as code](#cloud-settings-as-code) |
 | Design cloud services so that a login and rights protect them, a leaked token does little harm, and data can be brought back | [Design of cloud services](#design-of-cloud-services) |
 | Send few requests to other sites, slowly, and stop when a site refuses | [Load on other sites](#load-on-other-sites) |
-| Leave everything that is written to the projects of other people to a person | [Projects of other people](#projects-of-other-people) |
+| Leave everything that is written to the projects of other people to a person, and record their defects with the label `upstream:bug` | [Projects of other people](#projects-of-other-people) |
 | Write each decision in a file of its own, named after its issue, and keep work that has an issue out of the work log | [Records of changes](#records-of-changes) |
 | Show on a website for users how to use the product and the overall specification, and leave the internal documents out | [Website for users](#website-for-users) |
 | Keep functions simple, give them types, and write each value in one place. Let the CI check it | [Maintenance of the code](#maintenance-of-the-code) |
@@ -144,12 +144,13 @@ Several agents can work in one repository at the same time, and on GitHub all of
 | `agent:chat` | An agent in a chat session works on it | Before the work starts | After the merge, or when the work stops |
 | `needs:user` | It waits for an answer of the user | When you ask | When the answer is there |
 | `user:todo` | Only the user can do it, and it can wait | When you see that it needs a person | When the user has done it |
+| `upstream:bug` | It is about a defect in a project of other people | When you record the defect | Never, also when the issue is closed. See [Projects of other people](#projects-of-other-people) |
 
 - Before you start, read the labels and the newest comments of the issue, and the list of open pull requests. When another agent has the issue, leave it alone and tell the user. When a pull request changes the same functions, agree with its agent on the order, or wait until it is merged.
 - With `agent:chat`, write a comment: which session it is, what it will do, and the name of the branch. Where the Dispatcher watches, also say [why a session does it](#what-to-hand-over-to-the-dispatcher). Then read the comments again. If another session was faster, it keeps the issue.
 - Work without an issue gets a draft pull request with the label, as soon as there is a first commit.
 - `needs:user` belongs on the pull request if there is one, and otherwise on the issue. Write the question there in one line.
-- With `needs:user` and with `user:todo`, assign the user together with the label, so that they find it in the list of what is assigned to them, and take both off together: `gh issue edit 12 --add-label needs:user --add-assignee @me`, and later `--remove-label` and `--remove-assignee`. For a pull request it is `gh pr edit`. `@me` is the user, because the agents act with their account. Do not assign the user for `agent:ready` and `agent:chat`.
+- With `needs:user` and with `user:todo`, assign the user together with the label, so that they find it in the list of what is assigned to them, and take both off together: `gh issue edit 12 --add-label needs:user --add-assignee @me`, and later `--remove-label` and `--remove-assignee`. For a pull request it is `gh pr edit`. `@me` is the user, because the agents act with their account. Do not assign the user for `agent:ready` and `agent:chat`. An open issue with `upstream:bug` keeps the user as its assignee, also without the other two labels.
 - `user:todo` belongs on issues with work that only a person can do, such as a purchase, a test with real hardware, or a decision that stops nobody now. When work waits for the answer, use `needs:user` instead. When only a part needs a person, make that part an issue of its own.
 - With `user:todo`, write a comment that starts with `人の作業:`. Say in its first line what to do first, and when it becomes possible. When that changes, write a new comment. Agents leave these issues alone, and they never get `agent:ready`.
 - When you merge a pull request, write a comment in it: which session merged it, and what the user agreed to, or that no question was needed. Do not copy the conversation.
@@ -163,9 +164,14 @@ The user sees everything that is in progress or waits for an answer, in all repo
 is:open user:OWNER label:"needs:user"
 is:open user:OWNER label:"user:todo"
 is:open user:OWNER label:"agent:chat","agent:ready"
+is:open user:OWNER label:"upstream:bug"
 ```
 
-The script for the [settings on GitHub](#8-settings-on-github) creates `agent:chat`, `needs:user`, and `user:todo` in a new repository.
+The script for the [settings on GitHub](#8-settings-on-github) creates `agent:chat`, `needs:user`, `user:todo`, and `upstream:bug` in a new repository. In a repository that already exists, this creates only the label that is missing. It is a setting on GitHub, so the user agrees to it first:
+
+```sh
+gh label create "upstream:bug" --color 5319E7 --description "About a defect in a project of other people"
+```
 
 Every Friday at about 18:23 in Japan, GitHub Actions writes the open issues with `user:todo` into a comment of the issue `人の作業の一覧`, with the first line of each `人の作業:` comment. It writes nothing when there are none. The owner of the repository is assigned to that issue, so GitHub notifies them, also on a phone with the GitHub app. If an organization owns the repository, put the name of a person into `.github/workflows/user-todo.yml`. The schedule can stop like that of the [monthly inspection](#7-monthly-inspection).
 
@@ -289,6 +295,16 @@ Open source projects get many reports and changes that an agent wrote, and their
 - **A draft stays with us:** you may leave a draft of a report in a repository of the user, such as in the issue about the problem. Say in it that it was not posted. Whether it is used, and in which words, is up to the person.
 - **Leave no trace by accident:** GitHub shows a link from a public issue, pull request, or comment in the project that it leads to. Write such a link with `redirect.github.com` instead of `github.com`.
 - **What is allowed:** read their code, documents, and issues, look for the cause of a problem, and work around it in this project. Record what you found in an issue of this project. When something is left that only a person can do, use [`user:todo`](#who-works-on-what).
+
+A defect in such a project gets an issue here, so that the user finds in one place what there is to report and what became of it:
+
+- **One issue for each defect, with the label `upstream:bug` and the user as the assignee.** This also holds when it is only suspected, and when it is not decided whether to report it. The draft, the report, and a correction that the user writes for the project belong to the same issue. Work in this project, such as a workaround, is an issue of its own without the label.
+- **The label says what the issue is about, and `user:todo` says that the user has something to do now:** decide, report, answer a question of the project, or write the correction. Use both together then.
+- **While the project has to act,** take off only `user:todo`. The user stays the assignee. Write a comment with the link to the report and what the issue waits for. When the user has something to do again, put `user:todo` back on, with its comment.
+- **Close the issue** when the project has corrected the defect, when it has declined to, or when the user has decided not to report it. Say in a comment which one it is, with the version or the commit, or the reason. A report alone does not close it. When work is left here, such as an update or a workaround to remove, create its issue first.
+- **A vulnerability is an exception:** do not write it into a public issue. Tell the user.
+
+To see only what waits for other projects, search for `is:open user:OWNER label:"upstream:bug" -label:"user:todo"`. The [monthly inspection](#7-monthly-inspection) looks at how these reports stand.
 
 ### Links to web pages
 
@@ -419,7 +435,7 @@ A template does not copy these settings. [`.github/repository-settings.json`](..
 | Private vulnerability reporting | On | See [Support](#5-support) |
 | Default permission of GitHub Actions | Read only | Less damage if a workflow is taken over |
 | Wiki | Not used | See below |
-| Labels `agent:chat`, `needs:user`, `user:todo` | Exist | See [Who works on what](#who-works-on-what) |
+| Labels `agent:chat`, `needs:user`, `user:todo`, `upstream:bug` | Exist | See [Who works on what](#who-works-on-what) |
 
 Run the script once in a new repository. It needs GitHub CLI, signed in as an administrator, and Python 3.9 or newer. On Windows, write `py` instead of `python3`. If `py` is not found, install Python with `winget install --id Python.Python.3.13 --exact --source winget`, and open a new terminal. A `python` that only prints "Python" is a placeholder of Windows, and not Python.
 

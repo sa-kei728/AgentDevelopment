@@ -11,7 +11,7 @@ A project that only stops leaves nothing behind for the next one. Follow the ste
 
 - Start nothing new. Finish or close what is half done, and tell the user which open pull requests remain.
 - Pause the Agent Dispatcher for this repository if it runs there.
-- Take the labels `agent:ready`, `agent:chat`, `needs:user`, and `user:todo` off the open issues, and the user as the assignee where `needs:user` or `user:todo` was, so that nothing asks the user for work. Write down which issue had which label. Leave the issues open as a record.
+- Take the labels `agent:ready`, `agent:chat`, `needs:user`, and `user:todo` off the open issues, and the user as the assignee where `needs:user`, `user:todo`, or `upstream:bug` is, so that nothing asks the user for work. Leave `upstream:bug` on: it only says what the issue is about. Write down which issue had which label. Leave the issues open as a record.
 - Switch off what goes on by itself, so that a frozen project makes no new work. The request to freeze covers these three settings:
   - the monthly inspection: `gh workflow disable inspection.yml`
   - the monthly updates of Dependabot: `open-pull-requests-limit: 0` for each entry in `.github/dependabot.yml`
