@@ -41,7 +41,7 @@ A link leads to the details in `docs/rules.md`, which lists every rule. Read the
 - Never push to `main`, force push to it, or merge without the checks, also when your rights allow it, unless the user explicitly asks for it in the conversation. Never loosen a ruleset to get a change merged. Read this also before you add, rename, or remove a check of the CI: [Protection of `main`](docs/rules.md#protection-of-main).
 - Never move or delete a tag of a release, and never release without the issue from `.github/release-checklist.md`: [Releases](docs/rules.md#4-releases).
 - Never commit secrets, credentials, or personal data.
-- Never write to a project of other people, such as an open source project that we use: no issue, pull request, comment, review, or reaction. A person does that, so do not offer to post something either. You may leave a draft in a repository of the user: [Projects of other people](docs/rules.md#projects-of-other-people).
+- Never write to a project of other people, such as an open source project that we use: no issue, pull request, comment, review, or reaction. A person does that, so do not offer to post something either. You may leave a draft in a repository of the user. Record a defect of such a project in an issue here, with the label `upstream:bug` and the user as the assignee: [Projects of other people](docs/rules.md#projects-of-other-people).
 - Never overload other sites. Read `robots.txt` and the terms first, send one request at a time, at least 5 seconds apart, and stop at an answer of 429 or 403. This also holds for `curl` and for looking something up, but not for services that are made for programs, such as the API of GitHub: [Load on other sites](docs/rules.md#load-on-other-sites).
 
 ### While you work
